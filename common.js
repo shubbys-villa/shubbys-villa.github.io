@@ -5,8 +5,11 @@ const CONTACT = {
   whatsapp: '34688678832',   // the one number, for messages and calls: digits with country code, e.g. 255700000000
   instagram: 'shubbys_villa'   // profile name without @
 };
-const PRICES = {  // text shown to clients, e.g. 'TZS 180,000'; empty = "Ask for price"
-  overnight: '', birthday: '', bridal: '', babyshower: '', party: '', gathering: ''
+const PRICES = {  // the main price of each offer on the page (user, 2026-12-19); a missing one shows "Ask for price"
+  overnight: 'TZS 180,000',            // per night, 2 people
+  decoration: 'TZS 80,000',            // room decoration, overnight guests only
+  events: 'TZS 180,000 – 300,000',     // parties and day events; the table by group size is in the page
+  picnic: 'TZS 300,000'                // painting picnic for 4 people
 };
 /* ===================================== */
 
@@ -30,6 +33,28 @@ const PRICES = {  // text shown to clients, e.g. 'TZS 180,000'; empty = "Ask for
     <symbol id="i-bed" ${line}><path d="M3 20V6M3 15h18v5M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/></symbol>
     <symbol id="i-kitchen" ${line}><path d="M5 10h14v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM3 10h18M9 6V4M12 7V3M15 6V4"/></symbol>
     <symbol id="i-fire" ${line}><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2.500 1.500-4 2.500-5 0 2 1 3 2 3 2 0 .5-5 1.500-9z"/></symbol>
+    <symbol id="i-sunbed" ${line}><path d="M3 18h18M4 14h11l4-6M6 14v4M16 12.500V18"/><circle cx="18" cy="4.500" r="1.500"/></symbol>
+    <symbol id="i-leaf" ${line}><path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15zM5 19l8-8"/></symbol>
+    <symbol id="i-sofa" ${line}><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM5 18v2M19 18v2"/></symbol>
+    <symbol id="i-bath" ${line}><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></symbol>
+    <symbol id="i-wifi" ${line}><path d="M2 9a15 15 0 0 1 20 0M5 12.500a10 10 0 0 1 14 0M8.500 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.500" r="1"/></symbol>
+    <symbol id="i-snow" ${line}><path d="M12 2v20M3.500 7l17 10M3.500 17l17-10M9 4l3 2 3-2M9 20l3-2 3 2"/></symbol>
+    <symbol id="i-shield" ${line}><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-drink" ${line}><path d="M6 6h12l-1.500 14a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1zM6.500 11h11M13 6l2-4h3"/></symbol>
+    <symbol id="i-cup" ${line}><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.500a2.500 2.500 0 0 1 0 5H17M8 2.500v3M12 2.500v3"/></symbol>
+    <symbol id="i-towel" ${line}><path d="M3 4h18M6 4v15a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4M6 9h12M6 12h12"/></symbol>
+    <symbol id="i-robe" ${line}><path d="M9 3l3 5 3-5 4 3-2 5v10H7V11L5 6zM12 8v13M7 14h5"/></symbol>
+    <symbol id="i-clock" ${line}><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-people" ${line}><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.500"/><path d="M16 14.200a5 5 0 0 1 5 4.800"/></symbol>
+    <symbol id="i-nonight" ${line}><path d="M19 14.500A8 8 0 1 1 9.500 5a6.500 6.500 0 0 0 9.500 9.500zM3 3l18 18"/></symbol>
+    <symbol id="i-palette" ${line}><path d="M12 3a9 9 0 0 0 0 18c1.500 0 2-1 2-2s-1-1.500-1-2.500 1-1.500 2-1.500h2a4 4 0 0 0 4-4c0-4.500-4-8-9-8z"/><circle cx="7.500" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.500" r="1"/></symbol>
+    <symbol id="i-cake" ${line}><path d="M4 21h16v-8H4zM4 16.500c2 1.500 4 1.500 6 0s4-1.500 6 0 3 1 4 0M12 13V9M12 6.500a1.500 1.500 0 0 1-1.500-1.500C10.500 4 12 2.500 12 2.500S13.500 4 13.500 5A1.500 1.500 0 0 1 12 6.500z"/></symbol>
+    <symbol id="i-food" ${line}><path d="M6 3v7a2 2 0 0 0 4 0V3M8 3v18M17 3c-2 0-3 3-3 6s1 4 3 4v8"/></symbol>
+    <symbol id="i-fruit" ${line}><path d="M12 7.500c-3-2-8-1-8 4.500 0 5 3 9 5 9 1 0 2-.500 3-.500s2 .500 3 .500c2 0 5-4 5-9 0-5.500-5-6.500-8-4.500zM12 7.500c0-2 1-4 3-4.500"/></symbol>
+    <symbol id="i-spark" ${line}><path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800zM19 15.500l.800 2.200 2.200.800-2.200.800-.800 2.200-.800-2.200-2.200-.800 2.200-.800z"/></symbol>
+    <symbol id="i-balloon" ${line}><path d="M12 3a6 6 0 0 1 6 6c0 4-3 7-6 7s-6-3-6-7a6 6 0 0 1 6-6zM11 16h2l-1 2zM12 18c0 2-2 2-2 4"/></symbol>
+    <symbol id="i-cart" ${line}><path d="M3 4h2l2.500 11h11L21 7H6.500"/><circle cx="9" cy="19.500" r="1.500"/><circle cx="18" cy="19.500" r="1.500"/></symbol>
+    <symbol id="i-hospital" ${line}><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></symbol>
   </svg>`));
 
   /* Price and "ask" button of every activity */

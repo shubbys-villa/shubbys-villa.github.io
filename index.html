@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Shubby's Villa · Private pool villa in Dar es Salaam</title>
-<meta name="description" content="Private villa with pool and garden in Dar es Salaam. Overnight stays, birthdays, showers, parties and gatherings.">
+<title>Shubby's Villa · Private pool villa in Kigamboni, Dar es Salaam</title>
+<meta name="description" content="Private villa with pool and garden in Kisiwani, Kigamboni, Dar es Salaam. Overnight stays for two at TZS 180,000 a night, parties up to 30 people, painting picnics and room decoration.">
 <meta name="theme-color" content="#24402a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Shubby's Villa · Private pool villa">
-<meta property="og:description" content="Stay the night, celebrate or relax. Private pool and garden in Dar es Salaam.">
+<meta property="og:description" content="Stay the night, celebrate or relax. Private pool and garden in Kigamboni, Dar es Salaam.">
 <meta property="og:url" content="https://shubbys-villa.github.io/">
 <meta property="og:image" content="https://shubbys-villa.github.io/media/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -31,9 +31,10 @@ h1,h2,h3{font-family:var(--serif); line-height:1.15; margin:0 0 .5em; font-weigh
 h2{font-size:clamp(1.8rem,5vw,2.6rem); color:var(--green)}
 a{color:var(--terra)}
 .wrap{width:min(1120px,100% - 32px); margin-inline:auto}
-section{padding:64px 0}
+section{padding:56px 0}
 .eyebrow{font-size:.78rem; letter-spacing:.18em; text-transform:uppercase; color:var(--terra); font-weight:700; margin:0 0 8px}
-.lead{color:var(--muted); margin:0 0 28px; max-width:60ch}
+.lead{color:var(--muted); margin:0 0 24px; max-width:60ch}
+.soft{background:var(--green-soft)}
 
 .btn{display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:50px; padding:12px 22px;
   border-radius:999px; border:2px solid transparent; font:600 1rem var(--sans); text-decoration:none; cursor:pointer}
@@ -49,7 +50,7 @@ header{position:sticky; top:0; z-index:20; background:rgba(251,245,236,.95); bor
 .bar{display:flex; align-items:center; gap:12px; min-height:66px}
 .brand{display:flex; align-items:center; gap:10px; margin-right:auto; text-decoration:none; color:var(--green); font:600 1.2rem var(--serif)}
 .brand img{width:44px; height:44px; border-radius:50%}
-nav{display:none; gap:24px}
+nav{display:none; gap:22px}
 nav a{color:var(--ink); text-decoration:none; font-weight:500}
 nav a:hover{color:var(--terra)}
 .lang{display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:var(--paper)}
@@ -57,24 +58,41 @@ nav a:hover{color:var(--terra)}
 .lang button[aria-pressed="true"]{background:var(--green); color:#fff}
 header .btn{display:none; min-height:42px; padding:8px 18px}
 
+/* Opening screen */
 .hero{position:relative; min-height:calc(100svh - 137px - env(safe-area-inset-bottom)); max-height:820px; display:flex; align-items:flex-end; color:#fff; padding:0; overflow:hidden}
 .hero img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
-.hero::after{content:""; position:absolute; inset:0; background:linear-gradient(to top,rgba(12,24,14,.85) 0%,rgba(12,24,14,.45) 45%,rgba(12,24,14,.05) 75%)}
-.hero .wrap{position:relative; z-index:1; padding:40px 0 48px}
-.hero h1{font-size:clamp(2.2rem,7vw,4.2rem); max-width:16ch; text-shadow:0 2px 18px rgba(0,0,0,.35)}
-.hero p{font-size:1.15rem; max-width:40ch; margin:0 0 24px}
-.hero .eyebrow{color:#ffd9b8; margin-bottom:12px}
+.hero::after{content:""; position:absolute; inset:0; background:linear-gradient(to top,rgba(12,24,14,.9) 0%,rgba(12,24,14,.62) 50%,rgba(12,24,14,.3) 80%,rgba(12,24,14,.12) 100%)}
+.hero .wrap{position:relative; z-index:1; padding:40px 0 44px}
+.hero h1{font-size:clamp(2.1rem,7vw,4.2rem); max-width:16ch; text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero p{font-size:1.1rem; max-width:40ch; margin:0 0 16px}
+.hero .eyebrow{display:inline-block; max-width:none; color:#fff; background:rgba(12,24,14,.62); padding:5px 12px; border-radius:999px; margin-bottom:14px; font-size:.72rem}
+.pill{display:inline-flex; align-items:center; gap:8px; margin:0 0 18px; padding:6px 14px; border-radius:999px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.55); font-weight:700}
+.pill svg{width:20px; height:20px}
 .actions{display:flex; flex-wrap:wrap; gap:12px}
-
 .hero .actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:420px}
 .hero .actions .btn{padding-inline:12px}
 .hero .actions .btn-wa{grid-column:1/-1}
-@media (max-width:899px) and (max-height:700px){ .hero .wrap{padding:24px 0 20px} .hero h1{font-size:1.9rem} }
-.features{background:var(--green); color:#fff; padding:26px 0}
-.features ul{list-style:none; margin-block:0; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:18px 14px}
-.features li{display:flex; align-items:center; gap:10px; font-weight:600; font-size:.95rem; line-height:1.3}
-.features svg{width:28px; height:28px; flex:none; color:#f3b98a}
+@media (max-width:899px) and (max-height:700px){ .hero .wrap{padding:22px 0 18px} .hero h1{font-size:1.9rem} .hero p{display:none} }
 
+/* Icon lists and tags */
+svg.i{width:26px; height:26px; flex:none; color:var(--terra)}
+.icons{list-style:none; margin:0; padding:0; display:grid; gap:12px}
+.icons li{display:flex; align-items:center; gap:12px; line-height:1.3}
+.tags{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0}
+.tags li{display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:6px 14px; border-radius:999px; background:var(--paper); border:1px solid var(--line); color:var(--green); font-weight:600; font-size:.95rem; line-height:1.25}
+.tags svg{width:20px; height:20px; flex:none; color:var(--terra)}
+.soft .tags li{background:#fff}
+
+/* The villa: outdoor and indoor */
+.duo{display:grid; gap:18px}
+.card{background:var(--paper); border:1px solid var(--line); border-radius:22px; overflow:hidden}
+.card > img{width:100%; aspect-ratio:3/2; object-fit:cover}
+.card .body{padding:18px 18px 20px}
+.card h3{font-size:1.5rem; color:var(--green); margin:0 0 12px}
+.near{margin-top:22px}
+.near h3{font-size:1.15rem; color:var(--green); margin:0 0 10px}
+
+/* Photos */
 .chips{display:flex; gap:8px; overflow-x:auto; padding:2px 2px 14px}
 .chips button{flex:none; min-height:44px; padding:8px 18px; border-radius:999px; border:1px solid var(--line); background:var(--paper); font:600 .95rem var(--sans); color:var(--ink); cursor:pointer}
 .chips button[aria-pressed="true"]{background:var(--green); border-color:var(--green); color:#fff}
@@ -84,29 +102,59 @@ header .btn{display:none; min-height:42px; padding:8px 18px}
 .grid img{width:100%; height:100%; object-fit:cover; transition:transform .35s}
 .grid button:hover img{transform:scale(1.04)}
 
-.videos-band{background:var(--green-soft)}
+/* Offers: price, what is included */
+.offer{display:grid; gap:20px}
+.price-box{background:var(--paper); border:1px solid var(--line); border-radius:22px; padding:20px}
+.price-box h3{font-size:1.5rem; color:var(--green); margin:0 0 4px}
+.slot{display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; margin:6px 0 14px}
+.slot .price{order:-1; font:600 clamp(1.9rem,7vw,2.5rem) var(--serif); color:var(--terra); line-height:1.1}
+.slot .per{color:var(--muted); font-weight:600}
+.slot .ask{order:2; flex-basis:100%; min-height:50px; margin-top:12px; color:#fff; background:#146c43}
+.tiles{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+.tiles li{display:flex; gap:14px; align-items:flex-start; background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:14px 16px}
+.tiles svg{width:30px; height:30px; flex:none; color:var(--terra); margin-top:2px}
+.tiles b{display:block; color:var(--green); line-height:1.3}
+.tiles span{display:block; color:var(--muted); font-size:.95rem; line-height:1.4}
+.addon{display:grid; background:var(--green); color:#fff; border-radius:22px; overflow:hidden; margin-top:22px}
+.addon img{width:100%; aspect-ratio:3/2; object-fit:cover; object-position:50% 55%}
+.addon .body{padding:20px}
+.addon h3{color:#fff; font-size:1.5rem; margin:0 0 6px}
+.addon p{margin:0 0 6px; color:#dfe6da}
+.addon .slot .price{color:#ffd9b8}
+.addon .slot .per{color:#dfe6da}
+
+/* Parties: price by group size */
+.sizes{list-style:none; margin:0; padding:0; background:var(--paper); border:1px solid var(--line); border-radius:22px; padding:6px 18px}
+.sizes li{display:grid; grid-template-columns:7.5rem 1fr auto; align-items:center; gap:12px; padding:14px 0; border-top:1px solid var(--line)}
+.sizes li:first-child{border-top:0}
+.sizes .who{display:flex; align-items:center; gap:8px; font-weight:700; color:var(--green); line-height:1.2}
+.sizes .who svg{width:22px; height:22px; flex:none; color:var(--terra)}
+.sizes .fill{height:10px; border-radius:5px; background:var(--green-soft); overflow:hidden}
+.sizes .fill i{display:block; height:100%; border-radius:5px; background:var(--terra)}
+.sizes b{font:600 1.15rem var(--serif); color:var(--terra); white-space:nowrap}
+.note{display:flex; gap:12px; align-items:center; margin-top:16px; padding:14px 16px; border-radius:16px; background:var(--green); color:#fff; font-weight:600; line-height:1.35}
+.note svg{width:26px; height:26px; flex:none; color:#ffd9b8}
+
+/* Painting picnic */
+.picnic-photo{border-radius:22px; overflow:hidden; background:var(--line)}
+.picnic-photo img{width:100%; aspect-ratio:4/5; object-fit:cover}
+
+/* Videos */
 .videos{display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:12px}
 .videos figure{margin:0; flex:0 0 min(68vw,260px); scroll-snap-align:start}
 .videos video{width:100%; aspect-ratio:9/16; object-fit:cover; border-radius:18px; background:#000}
 .videos figcaption{margin-top:8px; font-weight:600; color:var(--green)}
 
-.rates{max-width:760px; text-align:center}
-.rates .lead{margin-inline:auto}
-.menu{list-style:none; margin:0; padding:0; text-align:left}
-.menu li{display:grid; grid-template-columns:1fr auto; gap:4px 18px; align-items:center; padding:22px 0; border-top:1px solid var(--line)}
-.menu li:last-child{border-bottom:1px solid var(--line)}
-.menu h3{grid-column:1; font-size:1.55rem; margin:0; color:var(--green)}
-.menu p{grid-column:1; margin:0; color:var(--muted); font-size:.95rem}
-.price{grid-column:2; grid-row:1; font:600 1.2rem var(--serif); color:var(--terra); text-align:right}
-.menu .ask{grid-column:2; grid-row:2; min-height:44px; padding:8px 16px; font-size:.9rem; color:var(--green); border-color:currentColor}
-
+/* Location */
 .where{display:grid; gap:24px}
+.address{display:flex; align-items:center; gap:10px; margin:0 0 18px; font:600 1.25rem var(--serif); color:var(--green)}
+.address svg{width:28px; height:28px; flex:none; color:var(--terra)}
 .map{border:0; width:100%; height:340px; border-radius:20px; background:var(--line)}
 .coords{font-size:.9rem; color:var(--muted); margin-top:16px}
 
 .cta{position:relative; color:#fff; text-align:center; padding:90px 0; overflow:hidden}
 .cta img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
-.cta::after{content:""; position:absolute; inset:0; background:rgba(8,18,30,.6)}
+.cta::after{content:""; position:absolute; inset:0; background:rgba(8,18,30,.62)}
 .cta .wrap{position:relative; z-index:1}
 .cta h2{color:#fff}
 .cta p{margin:0 auto 26px; max-width:44ch}
@@ -119,19 +167,26 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
 .dock .btn{flex:1}
 
 @media (max-width:639px){ .grid button:first-child{grid-column:1/-1} }
+@media (max-width:380px){ .sizes li{grid-template-columns:6.6rem 1fr auto; gap:8px} }
 @media (min-width:640px){
   .grid{grid-template-columns:repeat(3,1fr); gap:12px}
-  .features ul{grid-template-columns:repeat(3,1fr)}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .duo{grid-template-columns:1fr 1fr}
+  .addon{grid-template-columns:1fr 1fr}
+  .addon{align-items:center}
+  .addon img{aspect-ratio:4/3}
 }
 @media (min-width:900px){
   nav{display:flex}
   .hero{min-height:calc(100svh - 66px)}
+  .hero::after{background:linear-gradient(to right,rgba(12,24,14,.78) 0%,rgba(12,24,14,.35) 45%,rgba(12,24,14,0) 70%),linear-gradient(to top,rgba(12,24,14,.6) 0%,rgba(12,24,14,0) 50%)}
   header .btn{display:inline-flex}
   .hero .actions{display:flex; max-width:none}
   .hero .actions .btn{padding-inline:22px}
   .dock{display:none}
   footer{padding-bottom:28px}
-  .features ul{grid-template-columns:repeat(5,1fr)}
+  .offer{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); align-items:start}
+  .picnic{grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr)}
   .where{grid-template-columns:1fr 1.6fr; align-items:center}
   .map{height:440px}
   .videos figure{flex:1 1 0; max-width:270px}
@@ -148,8 +203,9 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
     <a class="brand" href="#top"><img src="media/logo.jpg" alt="" width="44" height="44">Shubby's Villa</a>
     <nav>
       <a href="#photos" data-sw="Picha">Photos</a>
-      <a href="#videos" data-sw="Video">Videos</a>
-      <a href="#prices" data-sw="Bei">Prices</a>
+      <a href="#stay" data-sw="Malazi">Stay</a>
+      <a href="#events" data-sw="Sherehe">Events</a>
+      <a href="#picnic">Picnic</a>
       <a href="#location" data-sw="Mahali">Location</a>
     </nav>
     <div class="lang" role="group" aria-label="Language / Lugha">
@@ -162,11 +218,12 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
 
 <main id="top">
   <section class="hero">
-    <img src="media/hero.jpg" srcset="media/hero-s.jpg 800w, media/hero.jpg 1800w" sizes="(max-aspect-ratio: 1/1) 180vh, 100vw" alt="The villa and its garden under a blue sky" fetchpriority="high">
+    <img src="media/hero.jpg" srcset="media/hero-s.jpg 800w, media/hero.jpg 1800w" sizes="(max-aspect-ratio: 1/1) 180vh, 100vw" alt="Pool, sunbeds and the villa under a blue sky" fetchpriority="high">
     <div class="wrap">
       <p class="eyebrow">Kigamboni · Dar es Salaam</p>
-      <h1 data-sw="Villa yako binafsi yenye bwawa la kuogelea">Your own villa with a private pool</h1>
+      <h1 data-sw="Villa yako yenye bwawa binafsi">Your own villa with a private pool</h1>
       <p data-sw="Lala usiku, sherehekea na uwapendao, au pumzika tu.">Stay the night, celebrate with your people, or simply relax.</p>
+      <p class="pill"><svg aria-hidden="true"><use href="#i-bed"/></svg><span data-sw="TZS 180,000 kwa usiku · watu 2">TZS 180,000 a night · 2 people</span></p>
       <div class="actions">
         <a class="btn btn-wa" data-contact="whatsapp" href="#contact"><svg><use href="#i-wa"/></svg><span data-sw="Uliza kwa WhatsApp">Ask on WhatsApp</span></a>
         <a class="btn btn-light" href="#photos"><svg><use href="#i-photo"/></svg><span data-sw="Picha">Photos</span></a>
@@ -177,81 +234,209 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
     </div>
   </section>
 
-  <div class="features">
-    <ul class="wrap">
-      <li><svg><use href="#i-pool"/></svg><span data-sw="Bwawa binafsi">Private pool</span></li>
-      <li><svg><use href="#i-hut"/></svg><span data-sw="Banda na bustani">Garden and thatched lounge</span></li>
-      <li><svg><use href="#i-bed"/></svg><span data-sw="Vyumba vyenye kiyoyozi">Air-conditioned rooms</span></li>
-      <li><svg><use href="#i-kitchen"/></svg><span data-sw="Jiko lenye vifaa">Equipped kitchen</span></li>
-      <li><svg><use href="#i-fire"/></svg><span data-sw="Sehemu ya nyama choma">BBQ corner</span></li>
-    </ul>
-  </div>
+  <section id="villa">
+    <div class="wrap">
+      <p class="eyebrow" data-sw="Villa">The villa</p>
+      <h2 data-sw="Kila kitu ni chenu">All of it is yours</h2>
+      <div class="duo">
+        <div class="card">
+          <img src="media/pool-s.jpg" alt="Pool, sunbeds and garden" loading="lazy">
+          <div class="body">
+            <h3 data-sw="Nje">Outdoor</h3>
+            <ul class="icons">
+              <li><svg class="i" aria-hidden="true"><use href="#i-pool"/></svg><span data-sw="Bwawa la kuogelea">Swimming pool</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-sunbed"/></svg><span data-sw="Viti vya kupumzikia kando ya bwawa">Sunbeds by the pool</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-leaf"/></svg><span data-sw="Bustani">Garden</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-hut"/></svg><span data-sw="Banda (pergola) lenye viti vya starehe">Pergola with comfortable seating</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-fire"/></svg><span data-sw="Sehemu ya nyama choma (BBQ)">BBQ area</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <img src="media/sitting-room-s.jpg" alt="Sitting room" loading="lazy">
+          <div class="body">
+            <h3 data-sw="Ndani">Indoor</h3>
+            <ul class="icons">
+              <li><svg class="i" aria-hidden="true"><use href="#i-sofa"/></svg><span data-sw="Sebule">Sitting room</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-kitchen"/></svg><span data-sw="Jiko la wazi lenye vifaa vyote">Open kitchen, fully equipped</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-bath"/></svg><span data-sw="Bafu">Bathroom</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-bed"/></svg><span data-sw="Chumba kimoja cha kulala">One bedroom</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-wifi"/></svg><span>WiFi</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-snow"/></svg><span data-sw="Kiyoyozi sebuleni na chumbani">Air conditioning in the sitting room and bedroom</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="near">
+        <h3 data-sw="Karibu na villa">Close by</h3>
+        <ul class="tags">
+          <li><svg aria-hidden="true"><use href="#i-food"/></svg><span data-sw="Mgahawa">Restaurant</span></li>
+          <li><svg aria-hidden="true"><use href="#i-cart"/></svg><span data-sw="Supamaketi">Supermarket</span></li>
+          <li><svg aria-hidden="true"><use href="#i-hospital"/></svg><span data-sw="Hospitali">Hospital</span></li>
+          <li><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-sw="Mlinzi wa usiku">Night watchman</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-  <section id="photos">
+  <section id="photos" class="soft">
     <div class="wrap">
       <p class="eyebrow" data-sw="Picha">Photos</p>
       <h2 data-sw="Jionee mwenyewe">Look around</h2>
       <div class="chips" role="group" aria-label="Filter photos">
         <button type="button" data-filter="all" data-sw="Zote" aria-pressed="true">All</button>
-        <button type="button" data-filter="out" data-sw="Nje" aria-pressed="false">Outside</button>
-        <button type="button" data-filter="in" data-sw="Ndani" aria-pressed="false">Inside</button>
-        <button type="button" data-filter="party" data-sw="Sherehe" aria-pressed="false">Celebrations</button>
-        <button type="button" data-filter="night" data-sw="Usiku" aria-pressed="false">At night</button>
+        <button type="button" data-filter="out" data-sw="Nje" aria-pressed="false">Outdoor</button>
+        <button type="button" data-filter="in" data-sw="Ndani" aria-pressed="false">Indoor</button>
+        <button type="button" data-filter="deco" data-sw="Mapambo" aria-pressed="false">Decoration</button>
       </div>
       <div class="grid" id="grid">
-        <button type="button" data-cat="out" data-full="media/pool.jpg"><img src="media/pool-s.jpg" alt="Swimming pool and garden" loading="lazy"></button>
-        <button type="button" data-cat="in" data-full="media/living.jpg"><img src="media/living-s.jpg" alt="Living room" loading="lazy"></button>
+        <button type="button" data-cat="out" data-full="media/pool-sunbeds.jpg"><img src="media/pool-sunbeds-s.jpg" alt="Sunbeds with drinks beside the pool" loading="lazy"></button>
+        <button type="button" data-cat="in" data-full="media/sitting-room.jpg"><img src="media/sitting-room-s.jpg" alt="Sitting room" loading="lazy"></button>
         <button type="button" data-cat="in" data-full="media/bedroom.jpg"><img src="media/bedroom-s.jpg" alt="Bedroom with a double bed" loading="lazy"></button>
-        <button type="button" data-cat="out" data-full="media/banda.jpg"><img src="media/banda-s.jpg" alt="Inside the thatched lounge" loading="lazy"></button>
-        <button type="button" data-cat="night" data-full="media/night.jpg"><img src="media/night-s.jpg" alt="The villa and pool lit at night" loading="lazy"></button>
-        <button type="button" data-cat="in" data-full="media/kitchen.jpg"><img src="media/kitchen-s.jpg" alt="Kitchen with bar stools" loading="lazy"></button>
-        <button type="button" data-cat="out" data-full="media/pool-fruit.jpg"><img src="media/pool-fruit-s.jpg" alt="Fruit basket floating in the pool" loading="lazy"></button>
-        <button type="button" data-cat="party" data-full="media/party.jpg"><img src="media/party-s.jpg" alt="Birthday set-up in the garden at night" loading="lazy"></button>
-        <button type="button" data-cat="in" data-full="media/bedroom-2.jpg"><img src="media/bedroom-2-s.jpg" alt="Second view of a bedroom" loading="lazy"></button>
-        <button type="button" data-cat="out" data-full="media/bbq.jpg"><img src="media/bbq-s.jpg" alt="Grilled skewers and chicken with chips" loading="lazy"></button>
-        <button type="button" data-cat="party" data-full="media/romantic.jpg"><img src="media/romantic-s.jpg" alt="Room decorated with red and white balloons" loading="lazy"></button>
-        <button type="button" data-cat="in" data-full="media/bathroom.jpg"><img src="media/bathroom-s.jpg" alt="Bathroom with shower" loading="lazy"></button>
-        <button type="button" data-cat="night" data-full="media/night-pool.jpg"><img src="media/night-pool-s.jpg" alt="Pool glowing blue at night" loading="lazy"></button>
-        <button type="button" data-cat="out" data-full="media/outdoor-kitchen.jpg"><img src="media/outdoor-kitchen-s.jpg" alt="Outdoor stone kitchen" loading="lazy"></button>
-        <button type="button" data-cat="party" data-full="media/birthday.jpg"><img src="media/birthday-s.jpg" alt="Bedroom decorated for a birthday" loading="lazy"></button>
+        <button type="button" data-cat="out" data-full="media/pergola.jpg"><img src="media/pergola-s.jpg" alt="Pergola with sofas and cushions" loading="lazy"></button>
+        <button type="button" data-cat="deco" data-full="media/deco-honeymoon.jpg"><img src="media/deco-honeymoon-s.jpg" alt="Room decorated for a honeymoon with balloons" loading="lazy"></button>
+        <button type="button" data-cat="in" data-full="media/kitchen.jpg"><img src="media/kitchen-s.jpg" alt="Open kitchen with bar stools" loading="lazy"></button>
+        <button type="button" data-cat="out" data-full="media/villa-garden.jpg"><img src="media/villa-garden-s.jpg" alt="The villa, the garden and the pool" loading="lazy"></button>
+        <button type="button" data-cat="out" data-full="media/sunbeds.jpg"><img src="media/sunbeds-s.jpg" alt="Sunbeds under a straw umbrella by the pool" loading="lazy"></button>
+        <button type="button" data-cat="in" data-full="media/bedroom-2.jpg"><img src="media/bedroom-2-s.jpg" alt="Bedroom with two chairs and air conditioning" loading="lazy"></button>
+        <button type="button" data-cat="in" data-full="media/robes.jpg"><img src="media/robes-s.jpg" alt="Robes and slippers in the wardrobe" loading="lazy"></button>
+        <button type="button" data-cat="out" data-full="media/pergola-garden.jpg"><img src="media/pergola-garden-s.jpg" alt="The pergola among banana plants" loading="lazy"></button>
+        <button type="button" data-cat="deco" data-full="media/deco-balloons.jpg"><img src="media/deco-balloons-s.jpg" alt="Bedroom full of red and white balloons" loading="lazy"></button>
+        <button type="button" data-cat="in" data-full="media/sitting-room-2.jpg"><img src="media/sitting-room-2-s.jpg" alt="Sofas in the sitting room" loading="lazy"></button>
+        <button type="button" data-cat="out" data-full="media/pool.jpg"><img src="media/pool-s.jpg" alt="Pool and garden" loading="lazy"></button>
+        <button type="button" data-cat="in" data-full="media/kitchen-2.jpg"><img src="media/kitchen-2-s.jpg" alt="Kitchen with microwave and wooden shelves" loading="lazy"></button>
+        <button type="button" data-cat="out" data-full="media/garden-path.jpg"><img src="media/garden-path-s.jpg" alt="Garden path to the villa" loading="lazy"></button>
+        <button type="button" data-cat="in" data-full="media/bedroom-tall.jpg"><img src="media/bedroom-tall-s.jpg" alt="Bedroom seen from the door" loading="lazy"></button>
+        <button type="button" data-cat="deco" data-full="media/deco-welcome.jpg"><img src="media/deco-welcome-s.jpg" alt="Bed decorated with rose petals and hearts" loading="lazy"></button>
+        <button type="button" data-cat="out" data-full="media/pergola-2.jpg"><img src="media/pergola-2-s.jpg" alt="Seats in the pergola" loading="lazy"></button>
+        <button type="button" data-cat="out" data-full="media/villa-front.jpg"><img src="media/villa-front-s.jpg" alt="Front of the villa with the pool" loading="lazy"></button>
+        <button type="button" data-cat="in" data-full="media/bedroom-3.jpg"><img src="media/bedroom-3-s.jpg" alt="Bed and wardrobe" loading="lazy"></button>
+        <button type="button" data-cat="out" data-full="media/sunbeds-close.jpg"><img src="media/sunbeds-close-s.jpg" alt="Two sunbeds with petals" loading="lazy"></button>
+        <button type="button" data-cat="out" data-full="media/pergola-plants.jpg"><img src="media/pergola-plants-s.jpg" alt="The pergola behind tropical plants" loading="lazy"></button>
+        <button type="button" data-cat="in" data-full="media/wardrobe.jpg"><img src="media/wardrobe-s.jpg" alt="Wardrobe with robes next to the bed" loading="lazy"></button>
       </div>
     </div>
   </section>
 
-  <section id="videos" class="videos-band">
+  <section id="stay">
+    <div class="wrap">
+      <p class="eyebrow" data-sw="Malazi">Overnight stay</p>
+      <h2 data-sw="Lala usiku kwenye villa">Stay the night</h2>
+      <div class="offer">
+        <div class="price-box" data-service="overnight">
+          <h3 data-sw="Malazi ya usiku">Overnight stay</h3>
+          <div class="slot" data-slot><span class="per" data-sw="kwa usiku · watu 2">a night · 2 people</span></div>
+          <ul class="tags">
+            <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span data-sw="Kuingia saa 7 mchana">Check-in 1 pm</span></li>
+            <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span data-sw="Kutoka saa 4 asubuhi">Check-out 10 am</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="eyebrow" data-sw="Kilichojumuishwa">What is included</h3>
+          <ul class="tiles">
+            <li><svg aria-hidden="true"><use href="#i-drink"/></svg><div><b data-sw="Vinywaji vya karibu">Welcome drinks</b><span data-sw="Maji na juisi, pamoja na biskuti na matunda">Water and juice, with cookies and fruits</span></div></li>
+            <li><svg aria-hidden="true"><use href="#i-cup"/></svg><div><b data-sw="Chai au kahawa">Tea or coffee</b><span data-sw="Majani ya chai, kahawa na sukari: jitengenezee asubuhi au wakati wowote">Tea bags, coffee and sugar: make it in the morning or any time</span></div></li>
+            <li><svg aria-hidden="true"><use href="#i-towel"/></svg><div><b data-sw="Bafuni">In the bathroom</b><span data-sw="Taulo safi, sabuni ya kuogea, shampoo na sabuni ya mikono">Clean towels, shower gel, shampoo and hand soap</span></div></li>
+            <li><svg aria-hidden="true"><use href="#i-robe"/></svg><div><b data-sw="Chumbani">In the bedroom</b><span data-sw="Mavazi ya kuogea (robes) na slipa">Robes and slippers</span></div></li>
+            <li><svg aria-hidden="true"><use href="#i-wifi"/></svg><div><b>WiFi</b><span data-sw="Katika villa">In the villa</span></div></li>
+            <li><svg aria-hidden="true"><use href="#i-snow"/></svg><div><b data-sw="Kiyoyozi">Air conditioning</b><span data-sw="Sebuleni na chumbani">In the sitting room and bedroom</span></div></li>
+            <li><svg aria-hidden="true"><use href="#i-shield"/></svg><div><b data-sw="Mlinzi wa usiku">Night watchman</b><span data-sw="Anakuja usiku kwa usalama wenu">Comes at night for your security</span></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="addon" data-service="decoration">
+        <img src="media/deco-welcome-s.jpg" alt="Bed decorated with rose petals, hearts and balloons" loading="lazy">
+        <div class="body">
+          <p class="eyebrow" style="color:#ffd9b8" data-sw="Ziada kwa wageni wa malazi">Extra for overnight guests</p>
+          <h3 data-sw="Mapambo ya chumba">Room decoration</h3>
+          <p data-sw="Kwa siku ya kuzaliwa, fungate (honeymoon), maadhimisho na siku nyingine maalum.">For a birthday, honeymoon, anniversary or any special day.</p>
+          <div class="slot" data-slot></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="events" class="soft">
+    <div class="wrap">
+      <p class="eyebrow" data-sw="Sherehe">Parties and events</p>
+      <h2 data-sw="Sherehekea nasi">Celebrate with us</h2>
+      <ul class="tags" style="margin-bottom:18px">
+        <li><svg aria-hidden="true"><use href="#i-balloon"/></svg><span data-sw="Siku ya kuzaliwa">Birthday</span></li>
+        <li><svg aria-hidden="true"><use href="#i-spark"/></svg><span>Bridal shower</span></li>
+        <li><svg aria-hidden="true"><use href="#i-spark"/></svg><span>Baby shower</span></li>
+        <li><svg aria-hidden="true"><use href="#i-balloon"/></svg><span data-sw="Sherehe">Party</span></li>
+        <li><svg aria-hidden="true"><use href="#i-people"/></svg><span data-sw="Mikusanyiko">Gathering</span></li>
+      </ul>
+      <div class="offer">
+        <div class="price-box" data-service="events">
+          <h3 data-sw="Sherehe na matukio">Parties and events</h3>
+          <div class="slot" data-slot><span class="per" data-sw="kulingana na idadi ya watu">by number of people</span></div>
+          <ul class="tags">
+            <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span data-sw="Saa 7 mchana – saa 6 usiku">1 pm – 12 am (midnight)</span></li>
+            <li><svg aria-hidden="true"><use href="#i-people"/></svg><span data-sw="Hadi watu 30">Up to 30 people</span></li>
+            <li><svg aria-hidden="true"><use href="#i-nonight"/></svg><span data-sw="Hakuna kulala usiku">No overnight stay</span></li>
+          </ul>
+        </div>
+        <ul class="sizes" aria-label="Price by number of people">
+          <li><span class="who"><svg aria-hidden="true"><use href="#i-people"/></svg><span data-sw="Hadi 10">Up to 10</span></span><span class="fill"><i style="width:33%"></i></span><b>TZS 180,000</b></li>
+          <li><span class="who"><svg aria-hidden="true"><use href="#i-people"/></svg>11 – 15</span><span class="fill"><i style="width:50%"></i></span><b>TZS 200,000</b></li>
+          <li><span class="who"><svg aria-hidden="true"><use href="#i-people"/></svg>16 – 20</span><span class="fill"><i style="width:67%"></i></span><b>TZS 230,000</b></li>
+          <li><span class="who"><svg aria-hidden="true"><use href="#i-people"/></svg>21 – 25</span><span class="fill"><i style="width:83%"></i></span><b>TZS 260,000</b></li>
+          <li><span class="who"><svg aria-hidden="true"><use href="#i-people"/></svg>26 – 30</span><span class="fill"><i style="width:100%"></i></span><b>TZS 300,000</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="picnic">
+    <div class="wrap">
+      <p class="eyebrow" data-sw="Picnic ya kuchora">Painting picnic</p>
+      <h2 data-sw="Chora, kula na ufurahie bustanini">Paint, eat and enjoy in the garden</h2>
+      <div class="offer picnic">
+        <a class="picnic-photo" href="#videos" aria-label="Watch the picnic videos"><img src="media/picnic-table-poster.jpg" alt="Picnic table with fruits, cake and painting things" loading="lazy"></a>
+        <div>
+          <div class="price-box" data-service="picnic">
+            <h3 data-sw="Picnic ya kuchora">Painting picnic</h3>
+            <div class="slot" data-slot><span class="per" data-sw="kwa watu 4">for 4 people</span></div>
+            <ul class="tags">
+              <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span data-sw="Saa 7 mchana – saa 6 usiku">1 pm – 12 am (midnight)</span></li>
+              <li><svg aria-hidden="true"><use href="#i-people"/></svg><span data-sw="Mtu wa ziada TZS 50,000">Extra person TZS 50,000</span></li>
+              <li><svg aria-hidden="true"><use href="#i-people"/></svg><span data-sw="Hadi watu 10">Up to 10 people</span></li>
+            </ul>
+          </div>
+          <h3 class="eyebrow" style="margin-top:20px" data-sw="Kilichojumuishwa">What is included</h3>
+          <ul class="tags">
+            <li><svg aria-hidden="true"><use href="#i-palette"/></svg><span data-sw="Vifaa vya kuchora">Painting things</span></li>
+            <li><svg aria-hidden="true"><use href="#i-food"/></svg><span data-sw="Chakula cha mchana">Lunch</span></li>
+            <li><svg aria-hidden="true"><use href="#i-drink"/></svg><span data-sw="Vinywaji">Drinks</span></li>
+            <li><svg aria-hidden="true"><use href="#i-cake"/></svg><span data-sw="Keki">Cake</span></li>
+            <li><svg aria-hidden="true"><use href="#i-fruit"/></svg><span data-sw="Vitafunio na matunda">Snacks and fruits</span></li>
+            <li><svg aria-hidden="true"><use href="#i-spark"/></svg><span data-sw="Maandalizi yote">Full set-up</span></li>
+          </ul>
+          <p class="note"><svg aria-hidden="true"><use href="#i-bed"/></svg><span data-sw="Mko wawili tu? Mnalipa TZS 300,000 na mnalala hadi saa 4 asubuhi.">Just the two of you? You pay TZS 300,000 and stay the night until check-out at 10 am.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="videos" class="soft">
     <div class="wrap">
       <p class="eyebrow" data-sw="Video">Videos</p>
-      <h2 data-sw="Tembea nasi">Take a tour</h2>
+      <h2 data-sw="Tazama">Have a look</h2>
       <div class="videos">
-        <figure><video controls muted playsinline preload="none" poster="media/tour-poster.jpg" src="media/tour.mp4"></video><figcaption data-sw="Bustani na villa">Garden and villa</figcaption></figure>
-        <figure><video controls muted playsinline preload="none" poster="media/poolside-poster.jpg" src="media/poolside.mp4"></video><figcaption data-sw="Kando ya bwawa">By the pool</figcaption></figure>
-        <figure><video controls muted playsinline preload="none" poster="media/picnic-poster.jpg" src="media/picnic.mp4"></video><figcaption data-sw="Picnic iliyoandaliwa">A picnic set-up</figcaption></figure>
-        <figure><video controls muted playsinline preload="none" poster="media/surprise-poster.jpg" src="media/surprise.mp4"></video><figcaption data-sw="Chumba kilichopambwa">A room surprise</figcaption></figure>
+        <figure><video controls muted playsinline preload="none" poster="media/decoration-poster.jpg" src="media/decoration.mp4"></video><figcaption data-sw="Mapambo ya chumba">Room decoration</figcaption></figure>
+        <figure><video controls muted playsinline preload="none" poster="media/picnic-poster.jpg" src="media/picnic.mp4"></video><figcaption data-sw="Picnic ya kuchora">Painting picnic</figcaption></figure>
+        <figure><video controls muted playsinline preload="none" poster="media/picnic-table-poster.jpg" src="media/picnic-table.mp4"></video><figcaption data-sw="Meza ya picnic">The picnic table</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <section id="prices">
-    <div class="wrap rates">
-      <p class="eyebrow" data-sw="Bei">Prices</p>
-      <h2 data-sw="Unataka kufanya nini?">What are you planning?</h2>
-      <p class="lead" data-sw="Tuambie tarehe na idadi ya watu, nasi tutakupa bei.">Tell us your date and how many people are coming, and we will give you the price.</p>
-      <ul class="menu">
-        <li data-service="overnight"><h3 data-sw="Malazi">Overnight stay</h3><p data-sw="Villa, bwawa na bustani kwa ajili yenu.">The villa, the pool and the garden for yourselves.</p></li>
-        <li data-service="birthday"><h3 data-sw="Siku ya kuzaliwa">Birthday</h3><p data-sw="Sherehe bustanini au mshangao chumbani.">A celebration in the garden or a surprise in the room.</p></li>
-        <li data-service="bridal"><h3 data-sw="Bridal shower">Bridal party</h3><p data-sw="Siku ya bibi harusi na marafiki zake.">A day for the bride and her friends.</p></li>
-        <li data-service="babyshower"><h3>Baby shower</h3><p data-sw="Kivulini, kwa utulivu na uzuri.">In the shade, calm and pretty.</p></li>
-        <li data-service="party"><h3 data-sw="Sherehe">Party</h3><p data-sw="Jioni kando ya bwawa lenye taa.">An evening beside the lit pool.</p></li>
-        <li data-service="gathering"><h3 data-sw="Mikusanyiko na picnic">Gathering or picnic</h3><p data-sw="Familia, marafiki au wenzako wa kazi.">Family, friends or your team.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="location" style="padding-top:0">
+  <section id="location">
     <div class="wrap where">
       <div>
         <p class="eyebrow" data-sw="Mahali">Location</p>
         <h2 data-sw="Tupate kwa urahisi">Easy to find</h2>
+        <p class="address"><svg aria-hidden="true"><use href="#i-pin"/></svg>Kisiwani, Kigamboni, Dar es Salaam</p>
         <p class="lead" data-sw="Fungua ramani kwenye simu yako na ufuate pini.">Open the map on your phone and follow the pin.</p>
         <div class="actions">
           <a class="btn btn-main" href="https://www.google.com/maps/dir/?api=1&amp;destination=-6.844083%2C39.323806" target="_blank" rel="noopener" data-sw="Pata maelekezo">Get directions</a>
@@ -265,7 +450,7 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
   </section>
 
   <section id="contact" class="cta">
-    <img src="media/night.jpg" alt="" loading="lazy">
+    <img src="media/villa-garden.jpg" alt="" loading="lazy">
     <div class="wrap">
       <h2 data-sw="Panga siku yako nasi">Plan your day with us</h2>
       <p data-sw="Tutumie ujumbe wenye tarehe yako na idadi ya watu.">Send us a message with your date and the number of people.</p>
@@ -278,7 +463,7 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
   </section>
 </main>
 
-<footer>Shubby's Villa · Kigamboni, Dar es Salaam, Tanzania</footer>
+<footer>Shubby's Villa · Kisiwani, Kigamboni, Dar es Salaam, Tanzania</footer>
 
 <div class="dock">
   <a class="btn btn-wa" data-contact="whatsapp" href="#contact"><svg><use href="#i-wa"/></svg>WhatsApp</a>
