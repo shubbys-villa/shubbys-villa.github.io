@@ -152,10 +152,15 @@ const PRICES = {  // the main price of each offer on the page (user, 2026-12-19)
   setLang([asked, saved, (navigator.language || '').slice(0, 2)].find(l => l === 'en' || l === 'sw') || 'en');
 
   /* Photo filter */
-  $$('[data-filter]').forEach(chip => chip.addEventListener('click', () => {
+  function filterPhotos(chip) {
     $$('[data-filter]').forEach(c => c.setAttribute('aria-pressed', c === chip));
     $$('[data-cat]').forEach(s => s.hidden = chip.dataset.filter !== 'all' && s.dataset.cat !== chip.dataset.filter);
-  }));
+    const first = $$('[data-cat]').find(s => !s.hidden);
+    $$('[data-cat]').forEach(s => s.classList.toggle('first', s === first));
+  }
+  $$('[data-filter]').forEach(chip => chip.addEventListener('click', () => filterPhotos(chip)));
+  const chosen = $('[data-filter][aria-pressed="true"]');
+  if (chosen) filterPhotos(chosen);
 
   /* Full-screen viewer for every button with data-full */
   const shots = $$('button[data-full]');

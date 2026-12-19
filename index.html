@@ -93,7 +93,11 @@ svg.i{width:26px; height:26px; flex:none; color:var(--terra)}
 .near h3{font-size:1.15rem; color:var(--green); margin:0 0 10px}
 
 /* Photos */
-.chips{display:flex; gap:8px; overflow-x:auto; padding:2px 2px 14px}
+.chips{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px}
+.set{background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:8px 10px 10px}
+.set-name{display:block; font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:var(--muted); margin:0 4px 6px}
+.set > div{display:flex; flex-wrap:wrap; gap:8px}
+@media (max-width:639px){ .set{flex:1 1 100%} }
 .chips button{flex:none; min-height:44px; padding:8px 18px; border-radius:999px; border:1px solid var(--line); background:var(--paper); font:600 .95rem var(--sans); color:var(--ink); cursor:pointer}
 .chips button[aria-pressed="true"]{background:var(--green); border-color:var(--green); color:#fff}
 .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
@@ -166,7 +170,7 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
   background:rgba(255,253,249,.97); border-top:1px solid var(--line)}
 .dock .btn{flex:1}
 
-@media (max-width:639px){ .grid button:first-child{grid-column:1/-1} }
+@media (max-width:639px){ .grid button.first{grid-column:1/-1} }
 @media (max-width:380px){ .sizes li{grid-template-columns:6.6rem 1fr auto; gap:8px} }
 @media (min-width:640px){
   .grid{grid-template-columns:repeat(3,1fr); gap:12px}
@@ -190,8 +194,7 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
   .picnic{grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr)}
   .where{grid-template-columns:1fr 1.6fr; align-items:center}
   .map{height:440px}
-  .videos figure{flex:1 1 0; max-width:270px}
-  .videos{justify-content:center}
+  .videos{display:grid; grid-template-columns:repeat(3,270px); justify-content:center; gap:22px; overflow:visible}
 }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .grid img{transition:none} }
 </style>
@@ -274,7 +277,6 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
           <li><svg aria-hidden="true"><use href="#i-food"/></svg><span data-sw="Mgahawa">Restaurant</span></li>
           <li><svg aria-hidden="true"><use href="#i-cart"/></svg><span data-sw="Supamaketi">Supermarket</span></li>
           <li><svg aria-hidden="true"><use href="#i-hospital"/></svg><span data-sw="Hospitali">Hospital</span></li>
-          <li><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-sw="Mlinzi wa usiku">Night watchman</span></li>
         </ul>
       </div>
     </div>
@@ -284,37 +286,70 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
     <div class="wrap">
       <p class="eyebrow" data-sw="Picha">Photos</p>
       <h2 data-sw="Jionee mwenyewe">Look around</h2>
-      <div class="chips" role="group" aria-label="Filter photos">
-        <button type="button" data-filter="all" data-sw="Zote" aria-pressed="true">All</button>
-        <button type="button" data-filter="out" data-sw="Nje" aria-pressed="false">Outdoor</button>
-        <button type="button" data-filter="in" data-sw="Ndani" aria-pressed="false">Indoor</button>
-        <button type="button" data-filter="deco" data-sw="Mapambo" aria-pressed="false">Decoration</button>
+      <div class="chips" role="group" aria-label="Choose the photos">
+        <div class="set">
+          <span class="set-name" data-sw="Nje">Outdoor</span>
+          <div>
+            <button type="button" data-filter="pool" data-sw="Bwawa" aria-pressed="true">Pool side</button>
+            <button type="button" data-filter="pergola" data-sw="Banda" aria-pressed="false">Pergola</button>
+          </div>
+        </div>
+        <div class="set">
+          <span class="set-name" data-sw="Ndani">Indoor</span>
+          <div>
+            <button type="button" data-filter="living" data-sw="Sebule" aria-pressed="false">Sitting room</button>
+            <button type="button" data-filter="kitchen" data-sw="Jiko" aria-pressed="false">Kitchen</button>
+            <button type="button" data-filter="bath" data-sw="Bafu" aria-pressed="false">Bathroom</button>
+            <button type="button" data-filter="bed" data-sw="Chumba cha kulala" aria-pressed="false">Bedroom</button>
+          </div>
+        </div>
+        <div class="set">
+          <span class="set-name" data-sw="Ziada">Extra</span>
+          <div>
+            <button type="button" data-filter="deco" data-sw="Mapambo" aria-pressed="false">Decoration</button>
+          </div>
+        </div>
       </div>
       <div class="grid" id="grid">
-        <button type="button" data-cat="out" data-full="media/pool-sunbeds.jpg"><img src="media/pool-sunbeds-s.jpg" alt="Sunbeds with drinks beside the pool" loading="lazy"></button>
-        <button type="button" data-cat="in" data-full="media/sitting-room.jpg"><img src="media/sitting-room-s.jpg" alt="Sitting room" loading="lazy"></button>
-        <button type="button" data-cat="in" data-full="media/bedroom.jpg"><img src="media/bedroom-s.jpg" alt="Bedroom with a double bed" loading="lazy"></button>
-        <button type="button" data-cat="out" data-full="media/pergola.jpg"><img src="media/pergola-s.jpg" alt="Pergola with sofas and cushions" loading="lazy"></button>
+        <button type="button" data-cat="pool" data-full="media/pool-sunbeds.jpg"><img src="media/pool-sunbeds-s.jpg" alt="Sunbeds with drinks beside the pool" loading="lazy"></button>
+        <button type="button" data-cat="pool" data-full="media/pool.jpg"><img src="media/pool-s.jpg" alt="Pool and garden" loading="lazy"></button>
+        <button type="button" data-cat="pool" data-full="media/sunbeds.jpg"><img src="media/sunbeds-s.jpg" alt="Sunbeds under a straw umbrella by the pool" loading="lazy"></button>
+        <button type="button" data-cat="pool" data-full="media/villa-garden.jpg"><img src="media/villa-garden-s.jpg" alt="The villa, the garden and the pool" loading="lazy"></button>
+        <button type="button" data-cat="pool" data-full="media/garden-path.jpg"><img src="media/garden-path-s.jpg" alt="Garden path to the villa" loading="lazy"></button>
+        <button type="button" data-cat="pool" data-full="media/villa-front.jpg"><img src="media/villa-front-s.jpg" alt="Front of the villa with the pool" loading="lazy"></button>
+        <button type="button" data-cat="pool" data-full="media/sunbeds-close.jpg"><img src="media/sunbeds-close-s.jpg" alt="Two sunbeds with petals" loading="lazy"></button>
+        <button type="button" data-cat="pergola" data-full="media/pergola.jpg"><img src="media/pergola-s.jpg" alt="Pergola with sofas and cushions" loading="lazy"></button>
+        <button type="button" data-cat="pergola" data-full="media/pergola-garden.jpg"><img src="media/pergola-garden-s.jpg" alt="The pergola among banana plants" loading="lazy"></button>
+        <button type="button" data-cat="pergola" data-full="media/pergola-2.jpg"><img src="media/pergola-2-s.jpg" alt="Seats in the pergola" loading="lazy"></button>
+        <button type="button" data-cat="pergola" data-full="media/pergola-plants.jpg"><img src="media/pergola-plants-s.jpg" alt="The pergola behind tropical plants" loading="lazy"></button>
+        <button type="button" data-cat="pergola" data-full="media/bbq-area.jpg"><img src="media/bbq-area-s.jpg" alt="Stone barbecue area" loading="lazy"></button>
+        <button type="button" data-cat="pergola" data-full="media/bbq-skewers.jpg"><img src="media/bbq-skewers-s.jpg" alt="Barbecue skewers, chicken and chips" loading="lazy"></button>
+        <button type="button" data-cat="living" data-full="media/sitting-room.jpg"><img src="media/sitting-room-s.jpg" alt="Sitting room" loading="lazy"></button>
+        <button type="button" data-cat="living" data-full="media/sitting-room-2.jpg"><img src="media/sitting-room-2-s.jpg" alt="Sofas in the sitting room" loading="lazy"></button>
+        <button type="button" data-cat="living" data-full="media/sitting-kitchen.jpg"><img src="media/sitting-kitchen-s.jpg" alt="Armchair in the sitting room, kitchen behind" loading="lazy"></button>
+        <button type="button" data-cat="kitchen" data-full="media/kitchen.jpg"><img src="media/kitchen-s.jpg" alt="Open kitchen with bar stools" loading="lazy"></button>
+        <button type="button" data-cat="kitchen" data-full="media/welcome-drinks.jpg"><img src="media/welcome-drinks-s.jpg" alt="Welcome tray with water, juice and cookies" loading="lazy"></button>
+        <button type="button" data-cat="kitchen" data-full="media/tea-coffee.jpg"><img src="media/tea-coffee-s.jpg" alt="Tea bags, coffee and sugar" loading="lazy"></button>
+        <button type="button" data-cat="kitchen" data-full="media/kitchen-bar.jpg"><img src="media/kitchen-bar-s.jpg" alt="Kitchen bar with stools" loading="lazy"></button>
+        <button type="button" data-cat="kitchen" data-full="media/kitchen-2.jpg"><img src="media/kitchen-2-s.jpg" alt="Kitchen with microwave and wooden shelves" loading="lazy"></button>
+        <button type="button" data-cat="kitchen" data-full="media/kitchen-shelves.jpg"><img src="media/kitchen-shelves-s.jpg" alt="Kitchen with a bowl of fruit" loading="lazy"></button>
+        <button type="button" data-cat="kitchen" data-full="media/kitchen-stove.jpg"><img src="media/kitchen-stove-s.jpg" alt="Cooker, fridge and microwave" loading="lazy"></button>
+        <button type="button" data-cat="kitchen" data-full="media/kitchen-stools.jpg"><img src="media/kitchen-stools-s.jpg" alt="Wooden bar stools" loading="lazy"></button>
+        <button type="button" data-cat="bath" data-full="media/bathroom.jpg"><img src="media/bathroom-s.jpg" alt="Bathroom with sink and shower" loading="lazy"></button>
+        <button type="button" data-cat="bath" data-full="media/bathroom-shower.jpg"><img src="media/bathroom-shower-s.jpg" alt="Bathroom with a shower" loading="lazy"></button>
+        <button type="button" data-cat="bath" data-full="media/bathroom-toiletries.jpg"><img src="media/bathroom-toiletries-s.jpg" alt="Soap and shampoo on a towel" loading="lazy"></button>
+        <button type="button" data-cat="bath" data-full="media/bathroom-mirror.jpg"><img src="media/bathroom-mirror-s.jpg" alt="Bathroom mirror and sink" loading="lazy"></button>
+        <button type="button" data-cat="bath" data-full="media/bathroom-sink.jpg"><img src="media/bathroom-sink-s.jpg" alt="Sink with rolled towels" loading="lazy"></button>
+        <button type="button" data-cat="bath" data-full="media/bathroom-towels.jpg"><img src="media/bathroom-towels-s.jpg" alt="Clean towels" loading="lazy"></button>
+        <button type="button" data-cat="bed" data-full="media/bedroom.jpg"><img src="media/bedroom-s.jpg" alt="Bedroom with a double bed" loading="lazy"></button>
+        <button type="button" data-cat="bed" data-full="media/bedroom-2.jpg"><img src="media/bedroom-2-s.jpg" alt="Bedroom with two chairs and air conditioning" loading="lazy"></button>
+        <button type="button" data-cat="bed" data-full="media/robes.jpg"><img src="media/robes-s.jpg" alt="Robes and slippers in the wardrobe" loading="lazy"></button>
+        <button type="button" data-cat="bed" data-full="media/bedroom-tall.jpg"><img src="media/bedroom-tall-s.jpg" alt="Bedroom seen from the door" loading="lazy"></button>
+        <button type="button" data-cat="bed" data-full="media/bedroom-3.jpg"><img src="media/bedroom-3-s.jpg" alt="Bed and wardrobe" loading="lazy"></button>
+        <button type="button" data-cat="bed" data-full="media/wardrobe.jpg"><img src="media/wardrobe-s.jpg" alt="Wardrobe with robes next to the bed" loading="lazy"></button>
         <button type="button" data-cat="deco" data-full="media/deco-honeymoon.jpg"><img src="media/deco-honeymoon-s.jpg" alt="Room decorated for a honeymoon with balloons" loading="lazy"></button>
-        <button type="button" data-cat="in" data-full="media/kitchen.jpg"><img src="media/kitchen-s.jpg" alt="Open kitchen with bar stools" loading="lazy"></button>
-        <button type="button" data-cat="out" data-full="media/villa-garden.jpg"><img src="media/villa-garden-s.jpg" alt="The villa, the garden and the pool" loading="lazy"></button>
-        <button type="button" data-cat="out" data-full="media/sunbeds.jpg"><img src="media/sunbeds-s.jpg" alt="Sunbeds under a straw umbrella by the pool" loading="lazy"></button>
-        <button type="button" data-cat="in" data-full="media/bedroom-2.jpg"><img src="media/bedroom-2-s.jpg" alt="Bedroom with two chairs and air conditioning" loading="lazy"></button>
-        <button type="button" data-cat="in" data-full="media/robes.jpg"><img src="media/robes-s.jpg" alt="Robes and slippers in the wardrobe" loading="lazy"></button>
-        <button type="button" data-cat="out" data-full="media/pergola-garden.jpg"><img src="media/pergola-garden-s.jpg" alt="The pergola among banana plants" loading="lazy"></button>
         <button type="button" data-cat="deco" data-full="media/deco-balloons.jpg"><img src="media/deco-balloons-s.jpg" alt="Bedroom full of red and white balloons" loading="lazy"></button>
-        <button type="button" data-cat="in" data-full="media/sitting-room-2.jpg"><img src="media/sitting-room-2-s.jpg" alt="Sofas in the sitting room" loading="lazy"></button>
-        <button type="button" data-cat="out" data-full="media/pool.jpg"><img src="media/pool-s.jpg" alt="Pool and garden" loading="lazy"></button>
-        <button type="button" data-cat="in" data-full="media/kitchen-2.jpg"><img src="media/kitchen-2-s.jpg" alt="Kitchen with microwave and wooden shelves" loading="lazy"></button>
-        <button type="button" data-cat="out" data-full="media/garden-path.jpg"><img src="media/garden-path-s.jpg" alt="Garden path to the villa" loading="lazy"></button>
-        <button type="button" data-cat="in" data-full="media/bedroom-tall.jpg"><img src="media/bedroom-tall-s.jpg" alt="Bedroom seen from the door" loading="lazy"></button>
         <button type="button" data-cat="deco" data-full="media/deco-welcome.jpg"><img src="media/deco-welcome-s.jpg" alt="Bed decorated with rose petals and hearts" loading="lazy"></button>
-        <button type="button" data-cat="out" data-full="media/pergola-2.jpg"><img src="media/pergola-2-s.jpg" alt="Seats in the pergola" loading="lazy"></button>
-        <button type="button" data-cat="out" data-full="media/villa-front.jpg"><img src="media/villa-front-s.jpg" alt="Front of the villa with the pool" loading="lazy"></button>
-        <button type="button" data-cat="in" data-full="media/bedroom-3.jpg"><img src="media/bedroom-3-s.jpg" alt="Bed and wardrobe" loading="lazy"></button>
-        <button type="button" data-cat="out" data-full="media/sunbeds-close.jpg"><img src="media/sunbeds-close-s.jpg" alt="Two sunbeds with petals" loading="lazy"></button>
-        <button type="button" data-cat="out" data-full="media/pergola-plants.jpg"><img src="media/pergola-plants-s.jpg" alt="The pergola behind tropical plants" loading="lazy"></button>
-        <button type="button" data-cat="in" data-full="media/wardrobe.jpg"><img src="media/wardrobe-s.jpg" alt="Wardrobe with robes next to the bed" loading="lazy"></button>
       </div>
     </div>
   </section>
@@ -425,6 +460,9 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
       <p class="eyebrow" data-sw="Video">Videos</p>
       <h2 data-sw="Tazama">Have a look</h2>
       <div class="videos">
+        <figure><video controls muted playsinline preload="none" poster="media/tour-poster.jpg" src="media/tour.mp4"></video><figcaption data-sw="Zunguka villa">Tour of the villa</figcaption></figure>
+        <figure><video controls muted playsinline preload="none" poster="media/pool-poster.jpg" src="media/pool.mp4"></video><figcaption data-sw="Bwawa">Pool side</figcaption></figure>
+        <figure><video controls muted playsinline preload="none" poster="media/bedroom-poster.jpg" src="media/bedroom.mp4"></video><figcaption data-sw="Chumba cha kulala">Bedroom</figcaption></figure>
         <figure><video controls muted playsinline preload="none" poster="media/decoration-poster.jpg" src="media/decoration.mp4"></video><figcaption data-sw="Mapambo ya chumba">Room decoration</figcaption></figure>
         <figure><video controls muted playsinline preload="none" poster="media/picnic-poster.jpg" src="media/picnic.mp4"></video><figcaption data-sw="Picnic ya kuchora">Painting picnic</figcaption></figure>
         <figure><video controls muted playsinline preload="none" poster="media/picnic-table-poster.jpg" src="media/picnic-table.mp4"></video><figcaption data-sw="Meza ya picnic">The picnic table</figcaption></figure>
