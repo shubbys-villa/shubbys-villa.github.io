@@ -79,6 +79,7 @@ const PRICES = {  // the main price of each offer on the page (user, 2026-12-19)
       : `Hello! I saw the Shubby's Villa page.${name ? ' I would like to ask about: ' + name + '.' : ' I would like to know more.'}`;
   }
   const chatLink = text => `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
+  window.pageChatLink = chatLink;
 
   function setContactLinks() {
     $$('a[data-contact]').forEach(a => {
@@ -143,6 +144,8 @@ const PRICES = {  // the main price of each offer on the page (user, 2026-12-19)
     $$('[data-sw]').forEach(el => el.textContent = el.dataset[lang]);
     $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     setContactLinks();
+    window.pageLang = lang;                       // for the availability calendar, which draws its own text
+    document.dispatchEvent(new Event('langchange'));
     if (remember) try { localStorage.setItem('lang', lang); } catch (e) {}
   }
   $$('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));

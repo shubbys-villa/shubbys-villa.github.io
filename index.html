@@ -196,6 +196,26 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
   .map{height:440px}
   .videos{display:grid; grid-template-columns:repeat(3,270px); justify-content:center; gap:22px; overflow:visible}
 }
+.cal{max-width:440px; margin:0 auto; background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:16px}
+.cal-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px}
+.cal-head h3{margin:0; font-size:1.35rem; color:var(--green)}
+.cal-head button{width:48px; height:48px; border-radius:50%; border:1px solid var(--line); background:var(--cream); color:var(--green); font-size:1.5rem; line-height:1; cursor:pointer}
+.cal-head button:disabled{opacity:.35; cursor:default}
+.cal-week,.cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:4px}
+.cal-week span{text-align:center; font-size:.78rem; font-weight:700; color:var(--muted); padding:4px 0}
+.cal-grid button,.cal-grid i{min-height:46px; border-radius:12px; border:0; font:600 1rem var(--sans)}
+.cal-grid button.free{background:var(--green-soft); color:var(--green); cursor:pointer}
+.cal-grid button.booked{background:repeating-linear-gradient(135deg,#efe6da 0 6px,#e6dac9 6px 12px); color:#8a7d6b; text-decoration:line-through}
+.cal-grid button.past{background:none; color:#b3aa9b}
+.cal-grid button.mid{background:#cfe0c8; color:var(--green)}
+.cal-grid button.pick{background:var(--green); color:#fff}
+.cal-key{display:flex; justify-content:center; gap:18px; margin:12px 0 4px; color:var(--muted); font-size:.92rem}
+.cal-key span{display:inline-flex; align-items:center; gap:7px}
+.cal-key i{width:16px; height:16px; border-radius:5px; background:var(--green-soft); border:1px solid #c9d6c0}
+.cal-key i.b{background:repeating-linear-gradient(135deg,#efe6da 0 4px,#e0d3bf 4px 8px); border-color:#d9ccb8}
+.cal-pick{min-height:1.6em; text-align:center; margin:8px 0 12px; font-weight:600; color:var(--green)}
+.cal .btn{display:flex; width:100%}
+.cal-note{max-width:440px; margin:14px auto 0; text-align:center; color:var(--muted); font-size:.92rem}
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .grid img{transition:none} }
 </style>
 <link rel="stylesheet" href="common.css">
@@ -208,6 +228,7 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
     <nav>
       <a href="#photos" data-sw="Picha">Photos</a>
       <a href="#stay" data-sw="Malazi">Stay</a>
+      <a href="#availability" id="nav-av" data-sw="Tarehe wazi" hidden>Free dates</a>
       <a href="#events" data-sw="Sherehe">Events</a>
       <a href="#picnic">Picnic</a>
       <a href="#location" data-sw="Mahali">Location</a>
@@ -392,6 +413,27 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
     </div>
   </section>
 
+  <section id="availability" hidden>
+    <div class="wrap">
+      <p class="eyebrow" data-sw="Upatikanaji">Availability</p>
+      <h2 data-sw="Tarehe wazi">Free dates</h2>
+      <p class="lead" data-sw="Gusa siku unayofika, kisha siku unayoondoka.">Tap the day you arrive, then the day you leave.</p>
+      <div class="cal">
+        <div class="cal-head">
+          <button type="button" id="cal-prev" aria-label="Previous month">‹</button>
+          <h3 id="cal-title"></h3>
+          <button type="button" id="cal-next" aria-label="Next month">›</button>
+        </div>
+        <div class="cal-week" id="cal-week" aria-hidden="true"></div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-key"><span><i></i><b id="cal-free" data-sw="Wazi">Free</b></span><span><i class="b"></i><b id="cal-booked" data-sw="Imechukuliwa">Booked</b></span></div>
+        <p class="cal-pick" id="cal-pick" role="status"></p>
+        <a class="btn btn-wa" id="cal-ask" href="#contact" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span id="cal-ask-text"></span></a>
+      </div>
+      <p class="cal-note" data-sw="Sherehe na matukio ya mchana pia yanaonekana kama yamechukuliwa. Siku ya kuondoka ni wazi. Tarehe zinaweza kubadilika: tafadhali thibitisha nasi.">Parties and day events also show as booked. The day you leave is free. Dates can change: please confirm with us.</p>
+    </div>
+  </section>
+
   <section id="events" class="soft">
     <div class="wrap">
       <p class="eyebrow" data-sw="Sherehe">Parties and events</p>
@@ -510,5 +552,101 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
 </div>
 
 <script src="common.js"></script>
+<script>
+/* Free dates: reads ONE public document with the busy dates (no names, no numbers), see docs/SYNC.md. If it cannot be
+   read (no internet, rules not published) the section simply stays hidden. */
+(() => {
+  const SOURCE = 'https://firestore.googleapis.com/v1/projects/shubbys-villa/databases/(default)/documents/availability/busy';
+  const TEXT = {
+    en: { months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+      week: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], prev: 'Previous month', next: 'Next month', free: 'free', booked: 'booked',
+      arrive: d => 'Arriving ' + d + '. Now tap the day you leave.', stay: (a, z, n) => a + ' → ' + z + ' · ' + n + (n === 1 ? ' night' : ' nights'),
+      ask: 'Ask about these dates', askAny: 'Ask about free dates',
+      hello: 'Hello! I saw the Shubby\'s Villa page.', one: d => ' I would like to ask about ' + d + '.',
+      many: (a, z, n) => ' I would like to ask about ' + a + ' to ' + z + ' (' + n + (n === 1 ? ' night' : ' nights') + ').', any: ' Which dates are free?' },
+    sw: { months: ['Januari','Februari','Machi','Aprili','Mei','Juni','Julai','Agosti','Septemba','Oktoba','Novemba','Desemba'],
+      week: ['Jtt','Jnn','Jtn','Alh','Ijm','Jms','Jmp'], prev: 'Mwezi uliopita', next: 'Mwezi ujao', free: 'wazi', booked: 'imechukuliwa',
+      arrive: d => 'Unafika ' + d + '. Sasa gusa siku unayoondoka.', stay: (a, z, n) => a + ' → ' + z + ' · usiku ' + n,
+      ask: 'Uliza kuhusu tarehe hizi', askAny: 'Uliza kuhusu tarehe wazi',
+      hello: 'Habari! Nimeona ukurasa wa Shubby\'s Villa.', one: d => ' Nataka kuuliza kuhusu ' + d + '.',
+      many: (a, z, n) => ' Nataka kuuliza kuhusu ' + a + ' hadi ' + z + ' (usiku ' + n + ').', any: ' Ni tarehe zipi ziko wazi?' } };
+  const $ = id => document.getElementById(id);
+  const iso = d => d.toISOString().slice(0, 10);
+  const add = (day, n) => iso(new Date(Date.parse(day + 'T00:00:00Z') + n * 86400000));
+  const now = new Date();
+  const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+  const firstMonth = today.slice(0, 7);
+  const monthAdd = (m, n) => { const d = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1 + n, 1)); return iso(d).slice(0, 7); };
+  const lastMonth = monthAdd(firstMonth, 11);
+  let busy = null, view = firstMonth, from = null, to = null;
+  const t = () => TEXT[window.pageLang === 'sw' ? 'sw' : 'en'];
+
+  function parse(text) {
+    const set = new Set();
+    for (const part of text.split(',')) {
+      if (!part) continue;
+      const [a, z = a] = part.split('..');
+      for (let d = a, i = 0; d <= z && i < 800; d = add(d, 1), i++) set.add(d);
+    }
+    return set;
+  }
+  const label = d => { const [y, m, day] = d.split('-'); return +day + ' ' + t().months[+m - 1].slice(0, 3) + ' ' + y; };
+  const nightsFree = (a, z) => { for (let d = a; d < z; d = add(d, 1)) if (busy.has(d)) return false; return true; };
+
+  function choose(day) {
+    if (!from || to) { from = day; to = null; }
+    else if (day <= from || !nightsFree(from, day)) { from = day; }
+    else to = day;
+    draw();
+  }
+
+  function draw() {
+    const x = t();
+    const [y, m] = view.split('-').map(Number);
+    $('cal-title').textContent = x.months[m - 1] + ' ' + y;
+    $('cal-prev').disabled = view <= firstMonth; $('cal-next').disabled = view >= lastMonth;
+    $('cal-prev').setAttribute('aria-label', x.prev); $('cal-next').setAttribute('aria-label', x.next);
+    $('cal-week').replaceChildren(...x.week.map(w => Object.assign(document.createElement('span'), { textContent: w })));
+    const cells = [];
+    const blanks = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+    for (let i = 0; i < blanks; i++) cells.push(document.createElement('i'));
+    const length = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    for (let n = 1; n <= length; n++) {
+      const day = view + '-' + String(n).padStart(2, '0');
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = n; b.dataset.day = day;
+      const taken = busy.has(day), past = day < today;
+      b.className = past ? 'past' : taken ? 'booked' : 'free';
+      if (past || taken) b.disabled = true;
+      if (day === from || day === to) b.classList.add('pick');
+      else if (from && to && day > from && day < to) b.classList.add('mid');
+      b.setAttribute('aria-label', label(day) + ', ' + (past ? '' : taken ? x.booked : x.free));
+      if (!past && !taken) b.addEventListener('click', () => choose(day));
+      cells.push(b);
+    }
+    $('cal-grid').replaceChildren(...cells);
+    const nights = from && to ? Math.round((Date.parse(to) - Date.parse(from)) / 86400000) : 0;
+    $('cal-pick').textContent = !from ? '' : to ? x.stay(label(from), label(to), nights) : x.arrive(label(from));
+    $('cal-ask-text').textContent = from ? x.ask : x.askAny;
+    const note = !from ? x.any : to ? x.many(label(from), label(to), nights) : x.one(label(from));
+    $('cal-ask').href = window.pageChatLink(x.hello + note);
+  }
+
+  $('cal-prev').addEventListener('click', () => { view = monthAdd(view, -1); draw(); });
+  $('cal-next').addEventListener('click', () => { view = monthAdd(view, 1); draw(); });
+  document.addEventListener('langchange', () => { if (busy) draw(); });
+
+  fetch(SOURCE, { cache: 'no-store' })
+    .then(r => (r.ok ? r.json() : Promise.reject(new Error('no list'))))
+    .then(doc => {
+      const text = doc && doc.fields && doc.fields.days && doc.fields.days.stringValue;
+      if (typeof text !== 'string') throw new Error('no list');
+      busy = parse(text);
+      $('availability').hidden = false; $('nav-av').hidden = false;
+      draw();
+    })
+    .catch(() => {});
+})();
+</script>
 </body>
 </html>
