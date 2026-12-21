@@ -256,13 +256,15 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
   .near h3{font-size:1rem; margin:0 0 6px}
 
   /* Photos: one photo at a time, swipe sideways; small choice buttons above it */
-  .chips{gap:6px; margin-bottom:8px}
-  .set,.set > div{display:contents}
-  .set-name{display:none}
-  .chips button{min-height:36px; padding:4px 12px; font-size:.85rem}
+  .chips{gap:4px; margin-bottom:8px}
+  .chips{display:grid; gap:4px}
+  .set{display:grid; grid-template-columns:3.3rem minmax(0,1fr); gap:6px; align-items:start; background:none; border:0; padding:0; border-radius:0}
+  .set > div{gap:6px}
+  .set-name{margin:10px 0 0; font-size:.64rem; letter-spacing:.06em}
+  .chips button{min-height:34px; padding:3px 10px; font-size:.82rem}
   .grid{display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:12px}
   .grid::-webkit-scrollbar{display:none}
-  .grid button{flex:0 0 92%; scroll-snap-align:start; aspect-ratio:3/2}
+  .grid button{flex:0 0 92%; scroll-snap-align:start; aspect-ratio:16/10}
   .grid button.first{grid-column:auto}
   .count{display:block; margin:6px 0 0; text-align:center; font-size:.85rem; color:var(--muted)}
 
@@ -300,8 +302,18 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
   .sizes b{font-size:.95rem}
 
   /* Painting picnic: a thin photo, then the facts */
-  .picnic-photo{border-radius:16px}
-  .picnic-photo img{aspect-ratio:auto; height:64px; object-position:50% 62%}
+  .offer.picnic{grid-template-columns:34% minmax(0,1fr); gap:8px 10px; align-items:stretch}
+  .picnic > div{display:contents}
+  .picnic > div > :not(.price-box){grid-column:1 / -1}
+  .picnic-photo{border-radius:16px; position:relative}
+  .picnic-photo img{position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; object-position:50% 50%}
+  .picnic .price-box{padding:8px 12px 10px}
+  .picnic .price-box .tags{gap:4px}
+  .picnic .price-box .tags li{min-height:28px}
+  .picnic .slot{grid-template-columns:1fr}
+  .picnic .slot .price{font-size:1.25rem}
+  .picnic .slot .ask{grid-column:1; grid-row:auto; justify-self:start; margin-top:4px; min-height:36px}
+  .picnic .slot{margin-bottom:6px}
   .picnic .price-box + h3.eyebrow{margin-top:8px !important}
   .note{margin-top:8px; padding:8px 12px; font-size:.85rem; gap:10px}
   .note svg{width:22px; height:22px}
@@ -326,7 +338,6 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
   .tags svg{width:15px; height:15px}
   .icons li{font-size:.8rem}
   .cal-grid button,.cal-grid i{min-height:33px}
-  .picnic-photo img{height:48px}
   .note{font-size:.8rem; padding:6px 10px}
   .sizes li{padding:4px 0}
   .slot .price{font-size:1.2rem}
@@ -509,7 +520,22 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
     </div>
   </section>
 
-  <section id="stay">
+  <section id="videos">
+    <div class="wrap">
+      <p class="eyebrow" data-sw="Video">Videos</p>
+      <h2 data-sw="Tazama">Have a look</h2>
+      <div class="videos">
+        <figure><video controls muted playsinline preload="none" poster="media/tour-poster.jpg" src="media/tour.mp4"></video><figcaption data-sw="Zunguka villa">Tour of the villa</figcaption></figure>
+        <figure><video controls muted playsinline preload="none" poster="media/pool-poster.jpg" src="media/pool.mp4"></video><figcaption data-sw="Bwawa">Pool side</figcaption></figure>
+        <figure><video controls muted playsinline preload="none" poster="media/bedroom-poster.jpg" src="media/bedroom.mp4"></video><figcaption data-sw="Chumba cha kulala">Bedroom</figcaption></figure>
+        <figure><video controls muted playsinline preload="none" poster="media/decoration-poster.jpg" src="media/decoration.mp4"></video><figcaption data-sw="Mapambo ya chumba">Room decoration</figcaption></figure>
+        <figure><video controls muted playsinline preload="none" poster="media/picnic-poster.jpg" src="media/picnic.mp4"></video><figcaption data-sw="Picnic ya kuchora">Painting picnic</figcaption></figure>
+        <figure><video controls muted playsinline preload="none" poster="media/picnic-table-poster.jpg" src="media/picnic-table.mp4"></video><figcaption data-sw="Meza ya picnic">The picnic table</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="stay" class="soft">
     <div class="wrap">
       <p class="eyebrow" data-sw="Malazi">Overnight stay</p>
       <h2 data-sw="Lala usiku kwenye villa">Stay the night</h2>
@@ -547,7 +573,7 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
     </div>
   </section>
 
-  <section id="events" class="soft">
+  <section id="events">
     <div class="wrap">
       <p class="eyebrow" data-sw="Sherehe">Parties and events</p>
       <h2 data-sw="Sherehekea nasi">Celebrate with us</h2>
@@ -579,7 +605,7 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
     </div>
   </section>
 
-  <section id="picnic">
+  <section id="picnic" class="soft">
     <div class="wrap">
       <p class="eyebrow" data-sw="Picnic ya kuchora">Painting picnic</p>
       <h2 data-sw="Chora, kula na ufurahie bustanini">Paint, eat and enjoy in the garden</h2>
@@ -606,21 +632,6 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
           </ul>
           <p class="note"><svg aria-hidden="true"><use href="#i-bed"/></svg><span data-sw="Mko wawili tu? Mnalipa TZS 300,000 na mnalala hadi saa 4 asubuhi.">Just the two of you? You pay TZS 300,000 and stay the night until check-out at 10 am.</span></p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="videos" class="soft">
-    <div class="wrap">
-      <p class="eyebrow" data-sw="Video">Videos</p>
-      <h2 data-sw="Tazama">Have a look</h2>
-      <div class="videos">
-        <figure><video controls muted playsinline preload="none" poster="media/tour-poster.jpg" src="media/tour.mp4"></video><figcaption data-sw="Zunguka villa">Tour of the villa</figcaption></figure>
-        <figure><video controls muted playsinline preload="none" poster="media/pool-poster.jpg" src="media/pool.mp4"></video><figcaption data-sw="Bwawa">Pool side</figcaption></figure>
-        <figure><video controls muted playsinline preload="none" poster="media/bedroom-poster.jpg" src="media/bedroom.mp4"></video><figcaption data-sw="Chumba cha kulala">Bedroom</figcaption></figure>
-        <figure><video controls muted playsinline preload="none" poster="media/decoration-poster.jpg" src="media/decoration.mp4"></video><figcaption data-sw="Mapambo ya chumba">Room decoration</figcaption></figure>
-        <figure><video controls muted playsinline preload="none" poster="media/picnic-poster.jpg" src="media/picnic.mp4"></video><figcaption data-sw="Picnic ya kuchora">Painting picnic</figcaption></figure>
-        <figure><video controls muted playsinline preload="none" poster="media/picnic-table-poster.jpg" src="media/picnic-table.mp4"></video><figcaption data-sw="Meza ya picnic">The picnic table</figcaption></figure>
       </div>
     </div>
   </section>
