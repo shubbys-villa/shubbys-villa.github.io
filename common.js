@@ -160,7 +160,20 @@ const PRICES = {  // the main price of each offer on the page (user, 2026-12-19)
     $$('[data-cat]').forEach(s => s.hidden = chip.dataset.filter !== 'all' && s.dataset.cat !== chip.dataset.filter);
     const first = $$('[data-cat]').find(s => !s.hidden);
     $$('[data-cat]').forEach(s => s.classList.toggle('first', s === first));
+    const grid = $('#grid');
+    if (grid) grid.scrollLeft = 0;                // phones: the photos are one row, start again at the first one
+    updateCount();
   }
+  /* Phones: "2 / 7" under the single photo that is shown (the row scrolls sideways) */
+  function updateCount() {
+    const grid = $('#grid'), out = $('#count');
+    if (!grid || !out) return;
+    const slides = $$('[data-cat]').filter(s => !s.hidden);
+    const width = slides[0]?.getBoundingClientRect().width || 1;
+    const at = Math.min(slides.length, Math.max(1, Math.round(grid.scrollLeft / (width + 8)) + 1));
+    out.textContent = slides.length ? at + ' / ' + slides.length : '';
+  }
+  $('#grid')?.addEventListener('scroll', updateCount, {passive: true});
   $$('[data-filter]').forEach(chip => chip.addEventListener('click', () => filterPhotos(chip)));
   const chosen = $('[data-filter][aria-pressed="true"]');
   if (chosen) filterPhotos(chosen);

@@ -217,6 +217,122 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
 .cal .btn{display:flex; width:100%}
 .cal-note{max-width:440px; margin:14px auto 0; text-align:center; color:var(--muted); font-size:.92rem}
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .grid img{transition:none} }
+/* ===== Phones: every section fits in one screen (header and bottom bar excluded); see docs/WEBSITE.md ===== */
+.count{display:none}
+@media (max-width:639px){
+  section{padding:20px 0 22px}
+  .wrap{width:calc(100% - 28px)}
+  .eyebrow{margin:0 0 3px; font-size:.7rem}
+  h2{font-size:1.4rem; margin:0 0 8px}
+  .btn{min-height:44px}
+  .tags{gap:6px}
+  .tags li{min-height:30px; padding:2px 10px; font-size:.82rem; line-height:1.2}
+  #availability .eyebrow,#photos .eyebrow,#videos .eyebrow,#location .eyebrow,#stay .wrap > p.eyebrow{display:none}
+  .price-box h3{display:none}
+  .price-box .tags svg{display:none}          /* the facts side by side: longer (Swahili) words fit in a row */
+  .tags svg{width:18px; height:18px}
+
+  /* Free dates */
+  .cal{padding:8px 12px 12px; border-radius:16px}
+  .cal-head{margin-bottom:0}
+  .cal-head h3{font-size:1.15rem}
+  .cal-head button{width:40px; height:40px; font-size:1.3rem}
+  .cal-week span{padding:2px 0; font-size:.72rem}
+  .cal-week,.cal-grid{gap:3px}
+  .cal-grid button,.cal-grid i{min-height:35px; font-size:.95rem; border-radius:9px}
+  .cal-key{margin:8px 0 0; font-size:.85rem}
+  .cal-pick{min-height:2.6em; margin:4px 0 6px; font-size:.9rem; line-height:1.3; display:flex; align-items:center; justify-content:center}
+  .cal .btn{min-height:44px; padding:8px 18px}
+  .cal-note{margin-top:8px; font-size:.78rem; line-height:1.3}
+
+  /* The villa: two short lists side by side, no photos (the photos come next) */
+  .duo{grid-template-columns:1fr 1fr; gap:10px}
+  .card{border-radius:16px}
+  .card > img{display:none}
+  .card .body{padding:12px}
+  .card h3{font-size:1.15rem; margin:0 0 8px}
+  .icons{gap:8px}
+  .icons li{gap:8px; align-items:flex-start; font-size:.85rem; line-height:1.25}
+  svg.i{width:20px; height:20px}
+  .near{margin-top:12px}
+  .near h3{font-size:1rem; margin:0 0 6px}
+
+  /* Photos: one photo at a time, swipe sideways; small choice buttons above it */
+  .chips{gap:6px; margin-bottom:8px}
+  .set,.set > div{display:contents}
+  .set-name{display:none}
+  .chips button{min-height:36px; padding:4px 12px; font-size:.85rem}
+  .grid{display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:12px}
+  .grid::-webkit-scrollbar{display:none}
+  .grid button{flex:0 0 92%; scroll-snap-align:start; aspect-ratio:3/2}
+  .grid button.first{grid-column:auto}
+  .count{display:block; margin:6px 0 0; text-align:center; font-size:.85rem; color:var(--muted)}
+
+  /* Stay the night */
+  .offer{grid-template-columns:minmax(0,1fr); gap:10px}
+  .offer > *{min-width:0}
+  .price-box{padding:10px 14px 12px; border-radius:16px}
+  .slot{display:grid; grid-template-columns:1fr auto; align-items:center; gap:0 10px; margin:2px 0 8px}
+  .slot .price{order:0; grid-column:1; font-size:1.3rem}
+  .slot .per{order:1; grid-column:1; font-size:.9rem}
+  .slot .ask{order:2; grid-column:2; grid-row:1 / span 2; margin:0; min-height:40px; padding:6px 12px; font-size:.85rem}
+  .offer > div > h3.eyebrow{margin:0 0 4px}
+  .tiles{display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin-right:-14px; padding-right:14px}
+  .tiles::-webkit-scrollbar{display:none}
+  .tiles li{flex:0 0 78%; scroll-snap-align:start; padding:8px 12px; gap:10px; border-radius:14px}
+  .tiles svg{width:24px; height:24px}
+  .tiles span{font-size:.82rem; line-height:1.3}
+  .addon{grid-template-columns:34% 1fr; margin-top:12px; border-radius:16px}
+  .addon img{aspect-ratio:auto; height:100%}
+  .addon .body{padding:10px 12px}
+  .addon h3{font-size:1.1rem; margin:0}
+  .addon p{font-size:.8rem; margin:0 0 2px; line-height:1.3}
+  .addon .eyebrow{font-size:.62rem; margin:0 0 2px}
+  .addon .slot{margin:2px 0 0}
+  .addon .slot{grid-template-columns:1fr}
+  .addon .slot .price{font-size:1.3rem}
+  .addon .slot .ask{grid-column:1; grid-row:auto; justify-self:start; margin-top:6px; min-height:36px; padding:4px 12px}
+
+  /* Parties */
+  #events .wrap > .tags{margin-bottom:10px !important}
+  .sizes{padding:0 14px; border-radius:16px}
+  .sizes li{padding:6px 0; grid-template-columns:5.4rem 1fr auto; gap:8px}
+  .sizes .who{font-size:.9rem; gap:6px}
+  .sizes .who svg{width:18px; height:18px}
+  .sizes b{font-size:.95rem}
+
+  /* Painting picnic: a thin photo, then the facts */
+  .picnic-photo{border-radius:16px}
+  .picnic-photo img{aspect-ratio:auto; height:64px; object-position:50% 62%}
+  .picnic .price-box + h3.eyebrow{margin-top:8px !important}
+  .note{margin-top:8px; padding:8px 12px; font-size:.85rem; gap:10px}
+  .note svg{width:22px; height:22px}
+
+  /* Videos */
+  .videos{gap:10px; padding-bottom:4px}
+  .videos figure{flex-basis:min(44vw,170px)}
+  .videos video{border-radius:14px}
+  .videos figcaption{margin-top:4px; font-size:.9rem}
+
+  /* Location */
+  .where{gap:12px}
+  .address{font-size:1.05rem; margin:0 0 8px}
+  #location .lead,.coords{display:none}
+  #location .actions{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  #location .actions .btn{padding:8px 10px; font-size:.9rem; text-align:center}
+  .map{height:190px; border-radius:14px}
+}
+@media (max-width:380px){
+  h2{font-size:1.3rem}
+  .tags li{padding:2px 8px; gap:5px; font-size:.78rem}
+  .tags svg{width:15px; height:15px}
+  .icons li{font-size:.8rem}
+  .cal-grid button,.cal-grid i{min-height:33px}
+  .picnic-photo img{height:48px}
+  .note{font-size:.8rem; padding:6px 10px}
+  .sizes li{padding:4px 0}
+  .slot .price{font-size:1.2rem}
+}
 </style>
 <link rel="stylesheet" href="common.css">
 </head>
@@ -226,9 +342,9 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
   <div class="wrap bar">
     <a class="brand" href="#top"><img src="media/logo.jpg" alt="" width="44" height="44">Shubby's Villa</a>
     <nav>
+      <a href="#availability" id="nav-av" data-sw="Tarehe wazi" hidden>Free dates</a>
       <a href="#photos" data-sw="Picha">Photos</a>
       <a href="#stay" data-sw="Malazi">Stay</a>
-      <a href="#availability" id="nav-av" data-sw="Tarehe wazi" hidden>Free dates</a>
       <a href="#events" data-sw="Sherehe">Events</a>
       <a href="#picnic">Picnic</a>
       <a href="#location" data-sw="Mahali">Location</a>
@@ -256,6 +372,26 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
         <a class="btn btn-light" data-contact="instagram" href="#contact"><svg><use href="#i-insta"/></svg>Instagram</a>
         <a class="btn btn-light" href="https://www.google.com/maps/dir/?api=1&amp;destination=-6.844083%2C39.323806" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><span data-sw="Ramani">Map</span></a>
       </div>
+    </div>
+  </section>
+
+  <section id="availability" hidden>
+    <div class="wrap">
+      <p class="eyebrow" data-sw="Upatikanaji">Availability</p>
+      <h2 data-sw="Tarehe wazi">Free dates</h2>
+      <div class="cal">
+        <div class="cal-head">
+          <button type="button" id="cal-prev" aria-label="Previous month">‹</button>
+          <h3 id="cal-title"></h3>
+          <button type="button" id="cal-next" aria-label="Next month">›</button>
+        </div>
+        <div class="cal-week" id="cal-week" aria-hidden="true"></div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-key"><span><i></i><b id="cal-free" data-sw="Wazi">Free</b></span><span><i class="b"></i><b id="cal-booked" data-sw="Imechukuliwa">Booked</b></span></div>
+        <p class="cal-pick" id="cal-pick" role="status"></p>
+        <a class="btn btn-wa" id="cal-ask" href="#contact" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span id="cal-ask-text"></span></a>
+      </div>
+      <p class="cal-note" data-sw="Sherehe na matukio ya mchana pia yanaonekana kama yamechukuliwa. Siku ya kuondoka ni wazi. Tarehe zinaweza kubadilika: tafadhali thibitisha nasi.">Parties and day events also show as booked. The day you leave is free. Dates can change: please confirm with us.</p>
     </div>
   </section>
 
@@ -372,6 +508,7 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
         <button type="button" data-cat="deco" data-full="media/deco-balloons.jpg"><img src="media/deco-balloons-s.jpg" alt="Bedroom full of red and white balloons" loading="lazy"></button>
         <button type="button" data-cat="deco" data-full="media/deco-welcome.jpg"><img src="media/deco-welcome-s.jpg" alt="Bed decorated with rose petals and hearts" loading="lazy"></button>
       </div>
+      <p class="count" id="count" aria-live="polite"></p>
     </div>
   </section>
 
@@ -410,27 +547,6 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
           <div class="slot" data-slot></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="availability" hidden>
-    <div class="wrap">
-      <p class="eyebrow" data-sw="Upatikanaji">Availability</p>
-      <h2 data-sw="Tarehe wazi">Free dates</h2>
-      <p class="lead" data-sw="Gusa siku unayofika, kisha siku unayoondoka.">Tap the day you arrive, then the day you leave.</p>
-      <div class="cal">
-        <div class="cal-head">
-          <button type="button" id="cal-prev" aria-label="Previous month">‹</button>
-          <h3 id="cal-title"></h3>
-          <button type="button" id="cal-next" aria-label="Next month">›</button>
-        </div>
-        <div class="cal-week" id="cal-week" aria-hidden="true"></div>
-        <div class="cal-grid" id="cal-grid"></div>
-        <div class="cal-key"><span><i></i><b id="cal-free" data-sw="Wazi">Free</b></span><span><i class="b"></i><b id="cal-booked" data-sw="Imechukuliwa">Booked</b></span></div>
-        <p class="cal-pick" id="cal-pick" role="status"></p>
-        <a class="btn btn-wa" id="cal-ask" href="#contact" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span id="cal-ask-text"></span></a>
-      </div>
-      <p class="cal-note" data-sw="Sherehe na matukio ya mchana pia yanaonekana kama yamechukuliwa. Siku ya kuondoka ni wazi. Tarehe zinaweza kubadilika: tafadhali thibitisha nasi.">Parties and day events also show as booked. The day you leave is free. Dates can change: please confirm with us.</p>
     </div>
   </section>
 
@@ -560,13 +676,13 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
   const TEXT = {
     en: { months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
       week: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], prev: 'Previous month', next: 'Next month', free: 'free', booked: 'booked',
-      arrive: d => 'Arriving ' + d + '. Now tap the day you leave.', stay: (a, z, n) => a + ' → ' + z + ' · ' + n + (n === 1 ? ' night' : ' nights'),
+      hint: 'Tap the day you arrive, then the day you leave.', arrive: d => 'Arriving ' + d + '. Now tap the day you leave.', stay: (a, z, n) => a + ' → ' + z + ' · ' + n + (n === 1 ? ' night' : ' nights'),
       ask: 'Ask about these dates', askAny: 'Ask about free dates',
       hello: 'Hello! I saw the Shubby\'s Villa page.', one: d => ' I would like to ask about ' + d + '.',
       many: (a, z, n) => ' I would like to ask about ' + a + ' to ' + z + ' (' + n + (n === 1 ? ' night' : ' nights') + ').', any: ' Which dates are free?' },
     sw: { months: ['Januari','Februari','Machi','Aprili','Mei','Juni','Julai','Agosti','Septemba','Oktoba','Novemba','Desemba'],
       week: ['Jtt','Jnn','Jtn','Alh','Ijm','Jms','Jmp'], prev: 'Mwezi uliopita', next: 'Mwezi ujao', free: 'wazi', booked: 'imechukuliwa',
-      arrive: d => 'Unafika ' + d + '. Sasa gusa siku unayoondoka.', stay: (a, z, n) => a + ' → ' + z + ' · usiku ' + n,
+      hint: 'Gusa siku unayofika, kisha siku unayoondoka.', arrive: d => 'Unafika ' + d + '. Sasa gusa siku unayoondoka.', stay: (a, z, n) => a + ' → ' + z + ' · usiku ' + n,
       ask: 'Uliza kuhusu tarehe hizi', askAny: 'Uliza kuhusu tarehe wazi',
       hello: 'Habari! Nimeona ukurasa wa Shubby\'s Villa.', one: d => ' Nataka kuuliza kuhusu ' + d + '.',
       many: (a, z, n) => ' Nataka kuuliza kuhusu ' + a + ' hadi ' + z + ' (usiku ' + n + ').', any: ' Ni tarehe zipi ziko wazi?' } };
@@ -626,7 +742,7 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
     }
     $('cal-grid').replaceChildren(...cells);
     const nights = from && to ? Math.round((Date.parse(to) - Date.parse(from)) / 86400000) : 0;
-    $('cal-pick').textContent = !from ? '' : to ? x.stay(label(from), label(to), nights) : x.arrive(label(from));
+    $('cal-pick').textContent = !from ? x.hint : to ? x.stay(label(from), label(to), nights) : x.arrive(label(from));
     $('cal-ask-text').textContent = from ? x.ask : x.askAny;
     const note = !from ? x.any : to ? x.many(label(from), label(to), nights) : x.one(label(from));
     $('cal-ask').href = window.pageChatLink(x.hello + note);
