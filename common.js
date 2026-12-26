@@ -72,14 +72,15 @@ const PRICES = {  // the main price of each offer on the page (user, 2026-12-19)
   $$('[data-sw]').forEach(el => el.dataset.en = el.textContent);
 
   /* Contacts */
-  function message(topic) {
+  function message(topic, dates = '') {
     const name = topic ? $(`[data-service="${topic}"] h3`).textContent : '';
-    return lang === 'sw'
-      ? `Habari! Nimeona ukurasa wa Shubby's Villa.${name ? ' Nataka kuuliza kuhusu: ' + name + '.' : ' Ningependa kupata maelezo zaidi.'}`
-      : `Hello! I saw the Shubby's Villa page.${name ? ' I would like to ask about: ' + name + '.' : ' I would like to know more.'}`;
+    // blanks to fill in, one per line; the space after each colon is where the client types
+    return (lang === 'sw'
+      ? [`Habari! Ningependa kuweka nafasi Shubby's Villa${name ? ': ' + name : ''}.`, '', 'Tarehe: ' + dates, 'Idadi ya wageni: ', 'Sababu ya kukaa au sherehe: ']
+      : [`Hello! I would like to book Shubby's Villa${name ? ': ' + name : ''}.`, '', 'Date(s): ' + dates, 'Number of guests: ', 'Purpose of the stay or event: ']).join('\n');
   }
   const chatLink = text => `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
-  window.pageChatLink = chatLink;
+  window.pageDatesLink = dates => chatLink(message('', dates));      // the free dates: the days chosen are filled in
 
   function setContactLinks() {
     $$('a[data-contact]').forEach(a => {

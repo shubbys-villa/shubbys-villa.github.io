@@ -686,14 +686,12 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
       week: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], prev: 'Previous month', next: 'Next month', free: 'free', booked: 'booked',
       hint: 'Tap the day you arrive, then the day you leave.', arrive: d => 'Arriving ' + d + '. Now tap the day you leave.', stay: (a, z, n) => a + ' → ' + z + ' · ' + n + (n === 1 ? ' night' : ' nights'),
       ask: 'Ask about these dates', askAny: 'Ask about free dates',
-      hello: 'Hello! I saw the Shubby\'s Villa page.', one: d => ' I would like to ask about ' + d + '.',
-      many: (a, z, n) => ' I would like to ask about ' + a + ' to ' + z + ' (' + n + (n === 1 ? ' night' : ' nights') + ').', any: ' Which dates are free?' },
+      many: (a, z, n) => a + ' to ' + z + ' (' + n + (n === 1 ? ' night' : ' nights') + ')' },
     sw: { months: ['Januari','Februari','Machi','Aprili','Mei','Juni','Julai','Agosti','Septemba','Oktoba','Novemba','Desemba'],
       week: ['Jtt','Jnn','Jtn','Alh','Ijm','Jms','Jmp'], prev: 'Mwezi uliopita', next: 'Mwezi ujao', free: 'wazi', booked: 'imechukuliwa',
       hint: 'Gusa siku unayofika, kisha siku unayoondoka.', arrive: d => 'Unafika ' + d + '. Sasa gusa siku unayoondoka.', stay: (a, z, n) => a + ' → ' + z + ' · usiku ' + n,
       ask: 'Uliza kuhusu tarehe hizi', askAny: 'Uliza kuhusu tarehe wazi',
-      hello: 'Habari! Nimeona ukurasa wa Shubby\'s Villa.', one: d => ' Nataka kuuliza kuhusu ' + d + '.',
-      many: (a, z, n) => ' Nataka kuuliza kuhusu ' + a + ' hadi ' + z + ' (usiku ' + n + ').', any: ' Ni tarehe zipi ziko wazi?' } };
+      many: (a, z, n) => a + ' hadi ' + z + ' (usiku ' + n + ')' } };
   const $ = id => document.getElementById(id);
   const iso = d => d.toISOString().slice(0, 10);
   const add = (day, n) => iso(new Date(Date.parse(day + 'T00:00:00Z') + n * 86400000));
@@ -752,8 +750,8 @@ footer{background:var(--green); color:#dfe6da; text-align:center; padding:28px 1
     const nights = from && to ? Math.round((Date.parse(to) - Date.parse(from)) / 86400000) : 0;
     $('cal-pick').textContent = !from ? x.hint : to ? x.stay(label(from), label(to), nights) : x.arrive(label(from));
     $('cal-ask-text').textContent = from ? x.ask : x.askAny;
-    const note = !from ? x.any : to ? x.many(label(from), label(to), nights) : x.one(label(from));
-    $('cal-ask').href = window.pageChatLink(x.hello + note);
+    const dates = !from ? '' : to ? x.many(label(from), label(to), nights) : label(from);
+    $('cal-ask').href = window.pageDatesLink(dates);
   }
 
   $('cal-prev').addEventListener('click', () => { view = monthAdd(view, -1); draw(); });
